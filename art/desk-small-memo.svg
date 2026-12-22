@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="21" viewBox="0 0 30 21"
+     class="desk-trace" aria-hidden="true" focusable="false" pointer-events="none">
+  <style>@media (forced-colors:active){.desk-trace{display:none}}</style>
+  <defs>
+    <linearGradient id="desk-small-memo-stock" x1=".03" y1="0" x2=".68" y2=".9">
+      <stop offset="0%" stop-color="#fffdf3"/>
+      <stop offset="51%" stop-color="#fff3c9"/>
+      <stop offset="100%" stop-color="#fbdd9f"/>
+    </linearGradient>
+  </defs>
+  <path d="M.45 3.7L6.3 2.45 7.5 13.95 1.25 15.35Z" fill="#733b1e" opacity=".42"/>
+  <path d="M.68 2.25L5.99 1.23 7.1 12.42 1.42 13.6Z" stroke="#875827" stroke-width=".88" fill="url(#desk-small-memo-stock)" stroke-linejoin="round"/>
+  <path d="M2.2 5L5.1 4.43M2.6 7.36L5.3 6.76M2.76 9.72L4.63 9.31" stroke="#37605e" opacity=".86" stroke-width=".79" stroke-linecap="round" fill="none"/>
+  <path d="M1.1 14L7.38 12.7 7.57 13.8 1.06 15.1Z" fill="#ddad6a"/>
+  <path d="M.52 14L7.8 12.18" stroke="#8f5d32" stroke-width=".84" fill="none"/>
+</svg>

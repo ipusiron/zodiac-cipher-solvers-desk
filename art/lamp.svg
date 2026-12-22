@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="350" viewBox="0 0 220 350">
+<defs>
+  <linearGradient id="brass" ><stop offset="0%" stop-color="#281810"/><stop offset="5%" stop-color="#713611"/><stop offset="9%" stop-color="#aa5e1a"/><stop offset="13%" stop-color="#68310b"/><stop offset="20%" stop-color="#3f1f09"/><stop offset="30%" stop-color="#c77c27"/><stop offset="33%" stop-color="#fbc865"/><stop offset="37%" stop-color="#ffe197"/><stop offset="40%" stop-color="#f8c267"/><stop offset="44%" stop-color="#c07522"/><stop offset="51%" stop-color="#67350d"/><stop offset="58%" stop-color="#b36c25"/><stop offset="72%" stop-color="#482209"/><stop offset="76%" stop-color="#1f130b"/><stop offset="84%" stop-color="#3b2210"/><stop offset="91%" stop-color="#99622f"/><stop offset="94%" stop-color="#e7b261"/><stop offset="96%" stop-color="#bc7730"/><stop offset="100%" stop-color="#4b2d1e"/></linearGradient>
+  <linearGradient id="burnish" ><stop offset="0%" stop-color="#57321c"/><stop offset="8%" stop-color="#bb8247"/><stop offset="18%" stop-color="#3a2417"/><stop offset="29%" stop-color="#bd7127"/><stop offset="35%" stop-color="#f6bb5c"/><stop offset="39%" stop-color="#fff3ac"/><stop offset="46%" stop-color="#cf8531"/><stop offset="62%" stop-color="#7e441c"/><stop offset="81%" stop-color="#372116"/><stop offset="92%" stop-color="#af7e41"/><stop offset="98%" stop-color="#ffcc68"/><stop offset="100%" stop-color="#653815"/></linearGradient>
+  <linearGradient id="shade" x2="0" y2="1"><stop offset="0%" stop-color="#fffe9d" stop-opacity=".74"/><stop offset="20%" stop-color="#dc7015" stop-opacity=".25"/><stop offset="45%" stop-color="#763f00" stop-opacity="0"/><stop offset="71%" stop-color="#4e1b00" stop-opacity=".35"/><stop offset="90%" stop-color="#140f14" stop-opacity=".7"/><stop offset="100%" stop-color="#301500" stop-opacity=".85"/></linearGradient>
+  <radialGradient id="crown" cx=".45" cy=".12" r=".84"><stop offset="0%" stop-color="#fff8ab"/><stop offset="38%" stop-color="#f5b636"/><stop offset="55%" stop-color="#ab5c17"/><stop offset="77%" stop-color="#633211"/><stop offset="92%" stop-color="#3c200f"/><stop offset="100%" stop-color="#1c1411"/></radialGradient>
+  <radialGradient id="bolt" cx=".36" cy=".23" r=".75"><stop offset="0%" stop-color="#fffbd5"/><stop offset="32%" stop-color="#efb651"/><stop offset="56%" stop-color="#a9591e"/><stop offset="84%" stop-color="#54260e"/><stop offset="100%" stop-color="#2c1f17"/></radialGradient>
+  <radialGradient id="shadow" ><stop offset="0%" stop-color="#020101" stop-opacity=".98"/><stop offset="63%" stop-color="#040304" stop-opacity=".86"/><stop offset="82%" stop-color="#060403" stop-opacity=".44"/><stop offset="100%" stop-color="#080302" stop-opacity="0"/></radialGradient>
+  <linearGradient id="glass" ><stop offset="0%" stop-color="#6c4d25" stop-opacity=".54"/><stop offset="2%" stop-color="#ffd470" stop-opacity=".86"/><stop offset="5%" stop-color="#be6121" stop-opacity=".48"/><stop offset="8%" stop-color="#6d4e32" stop-opacity=".1"/><stop offset="13%" stop-color="#fffbc1" stop-opacity=".15"/><stop offset="17%" stop-color="#ffe5c6" stop-opacity=".46"/><stop offset="20%" stop-color="#ffdb97" stop-opacity=".12"/><stop offset="33%" stop-color="#c5863a" stop-opacity=".08"/><stop offset="50%" stop-color="#f4b761" stop-opacity=".04"/><stop offset="67%" stop-color="#f6b65d" stop-opacity=".06"/><stop offset="77%" stop-color="#75330b" stop-opacity=".15"/><stop offset="85%" stop-color="#ffcd69" stop-opacity=".3"/><stop offset="89%" stop-color="#fff2b0" stop-opacity=".6"/><stop offset="93%" stop-color="#ffbd43" stop-opacity=".14"/><stop offset="98%" stop-color="#f6a23c" stop-opacity=".59"/><stop offset="100%" stop-color="#812e04" stop-opacity=".5"/></linearGradient>
+  <linearGradient id="rim" ><stop offset="0%" stop-color="#f7b134" stop-opacity=".8"/><stop offset="17%" stop-color="#ffffcf"/><stop offset="29%" stop-color="#ffc853" stop-opacity=".38"/><stop offset="45%" stop-color="#b9915b" stop-opacity=".26"/><stop offset="66%" stop-color="#f4c972" stop-opacity=".58"/><stop offset="76%" stop-color="#a26836" stop-opacity=".62"/><stop offset="90%" stop-color="#fff4ac"/><stop offset="100%" stop-color="#e4aa51" stop-opacity=".79"/></linearGradient>
+  <radialGradient id="wick" ><stop offset="0%" stop-color="#fffbd4"/><stop offset="27%" stop-color="#ffe369" stop-opacity=".95"/><stop offset="51%" stop-color="#ffb324" stop-opacity=".68"/><stop offset="75%" stop-color="#ff7300" stop-opacity=".35"/><stop offset="100%" stop-color="#ff5c00" stop-opacity="0"/></radialGradient>
+  <linearGradient id="flame" x2="0" y2="1"><stop offset="0%" stop-color="#ff6b08"/><stop offset="17%" stop-color="#ffbe16"/><stop offset="39%" stop-color="#fff87d"/><stop offset="68%" stop-color="#fffda5"/><stop offset="80%" stop-color="#fff991"/><stop offset="92%" stop-color="#ffbe2d"/><stop offset="100%" stop-color="#8168c5"/></linearGradient>
+  <linearGradient id="steam" x2="0" y2="1"><stop offset="0%" stop-color="#f5a933" stop-opacity="0"/><stop offset="75%" stop-color="#f5aa33" stop-opacity=".16"/><stop offset="100%" stop-color="#ffd166" stop-opacity=".34"/></linearGradient>
+  <path id="body" d="M34 243Q23 267 61 280C80 290 89 297 84 300H136C131 297 140 290 159 280Q197 267 186 243Z"/>
+  <g id="bolt"><circle r="5.4" fill="#44200e"/><circle r="4.4" fill="url(#bolt)"/><path d="M-2.6 2.4L2.6-2.4" stroke="#66290c" stroke-width="1.3"/><path d="M-2.1 2.9L3.1-1.9" stroke="#ffdd72" stroke-width=".6"/></g>
+  <path id="globe" d="M78 21C81 41 82 57 71 81C65 95 53 107 53 134C53 153 61 163 68 178Q110 189 152 178C159 163 167 153 167 134C167 107 155 95 149 81C138 57 139 41 142 21Q110 30 78 21Z"/>
+</defs>
+<ellipse cx="105" cy="320" rx="103" ry="29" fill="url(#shadow)"/>
+<!-- Rolled foot, oil reservoir and handle -->
+<path d="M42 306V318C42 343 178 343 178 318V306Z" fill="url(#brass)" stroke="#180b04" stroke-width="2.4"/>
+<ellipse cx="110" cy="306" rx="68" ry="17" fill="url(#crown)" stroke="#cc7a21"/>
+<path d="M42 312C46 336 174 336 178 312M42 316C46 340 174 340 178 316" fill="none" stroke="#3b2415" stroke-width="1.5"/>
+<path d="M44 314C51 336 171 336 177 314" fill="none" stroke="url(#burnish)" stroke-width="1.8"/>
+<path d="M53 303Q57 292 84 291H136Q163 292 167 303C167 320 53 320 53 303" fill="url(#brass)" stroke="#4f280d" stroke-width="2"/>
+<ellipse cx="110" cy="300" rx="54" ry="13" fill="url(#crown)" stroke="url(#burnish)" stroke-width="2"/>
+<ellipse cx="110" cy="299" rx="45" ry="11" fill="#2f170a" stroke="#55290a" stroke-width="3"/>
+<ellipse cx="110" cy="296" rx="37" ry="11" fill="url(#brass)" stroke="#271810"/>
+<ellipse cx="110" cy="294" rx="36" ry="10" fill="url(#crown)" stroke="url(#burnish)" stroke-width="2.5"/>
+<path d="M159 236Q184 189 201 210C223 236 196 270 154 270" fill="none" stroke="#3d1c0a" stroke-width="12"/>
+<path d="M159 236Q184 189 201 210C223 236 196 270 154 270" fill="none" stroke="url(#burnish)" stroke-width="9"/>
+<path d="M163 224Q184 187 203 207M186 257Q198 251 202 241" fill="none" stroke="#ffdc8e" stroke-opacity=".76" stroke-linecap="round" stroke-width="1.6"/>
+<use href="#body" fill="url(#brass)" stroke="#3c1a0c" stroke-width="1.7"/>
+<use href="#body" fill="url(#shade)"/>
+<ellipse cx="110" cy="245" rx="78" ry="23" fill="url(#crown)" stroke="url(#burnish)" stroke-width="2.3"/>
+<path d="M32 251C32 280 188 280 188 251M34 256C40 285 180 285 186 256" stroke="#371805" fill="none" stroke-width="1.8"/>
+<path d="M33 253C38 282 182 282 187 253" stroke="url(#burnish)" stroke-width="2.1" fill="none"/>
+<ellipse cx="110" cy="241" rx="74" ry="22" fill="url(#crown)" stroke="#feb744" stroke-width=".8"/>
+<ellipse cx="110" cy="235" rx="61" ry="18" fill="url(#brass)" stroke="#3d220c" stroke-width="2"/>
+<ellipse cx="110" cy="234" rx="60" ry="17" fill="url(#crown)" stroke="url(#burnish)" stroke-width="3"/>
+<ellipse cx="110" cy="236" rx="39" ry="11" fill="#2b130b" opacity=".7"/>
+<path d="M67 286C87 297 133 297 153 286M58 279C85 294 135 294 162 279" fill="none" stroke="url(#brass)" stroke-width="2"/>
+<path d="M54 245C54 245 60 258 110 257C146 257 161 249 161 249M53 255Q73 264 98 263" stroke="#ffdc6b" opacity=".44" stroke-linecap="round" fill="none" stroke-width="1.4"/>
+<path d="M90 198V217Q90 223 77 227L77 235C77 246 143 246 143 235V227Q130 223 130 217V198Z" fill="url(#brass)" stroke="#402210"/>
+<ellipse cx="110" cy="227" rx="33" ry="9" fill="url(#crown)" stroke="url(#burnish)" stroke-width="2"/>
+<path d="M85 205V219C85 228 135 228 135 219V205Z" fill="url(#brass)" stroke="#462007"/>
+<ellipse cx="110" cy="219" rx="25" ry="6" fill="none" stroke="#633514" stroke-width="2"/>
+<ellipse cx="110" cy="216" rx="25" ry="6" fill="none" stroke="url(#burnish)" stroke-width="2"/>
+<!-- Milled wick adjuster -->
+<path d="M134 206H164V212H134Z" fill="url(#burnish)" stroke="#482611"/>
+<path d="M151 201L159 198L166 202V217L156 219L150 216Z" fill="url(#brass)" stroke="#39240c"/>
+<ellipse cx="153" cy="209" rx="6" ry="10" fill="url(#crown)"/>
+<path d="M160 200V218M163 201V217M166 202V215" fill="none" stroke="#331908" stroke-width="1.2"/>
+<use href="#bolt" transform="translate(153 209) scale(.82)"/>
+<!-- Perforated burner sleeve and wick -->
+<path d="M65 184Q68 204 82 209C96 217 124 217 138 209Q152 204 155 184" fill="url(#burnish)" stroke="#402109" stroke-width="1.6"/>
+<path d="M61 177L62 192C62 212 158 212 158 192L159 177Z" fill="url(#brass)" stroke="#311d0c" stroke-width="2"/>
+<g fill="#271507" stroke="#aa6e27" stroke-width=".75">
+  <ellipse cx="63.2" cy="191.8" rx="0.5" ry="3.7"/>
+  <ellipse cx="65.3" cy="193.7" rx="0.8" ry="3.7"/>
+  <ellipse cx="68.4" cy="195.4" rx="1.0" ry="3.7"/>
+  <ellipse cx="72.5" cy="197.0" rx="1.3" ry="3.7"/>
+  <ellipse cx="77.4" cy="198.4" rx="1.5" ry="3.7"/>
+  <ellipse cx="83.0" cy="199.6" rx="1.7" ry="3.7"/>
+  <ellipse cx="89.2" cy="200.5" rx="1.9" ry="3.7"/>
+  <ellipse cx="95.9" cy="201.2" rx="2.0" ry="3.7"/>
+  <ellipse cx="102.8" cy="201.7" rx="2.1" ry="3.7"/>
+  <ellipse cx="110.0" cy="201.8" rx="2.1" ry="3.7"/>
+  <ellipse cx="117.2" cy="201.7" rx="2.1" ry="3.7"/>
+  <ellipse cx="124.1" cy="201.2" rx="2.0" ry="3.7"/>
+  <ellipse cx="130.8" cy="200.5" rx="1.9" ry="3.7"/>
+  <ellipse cx="137.0" cy="199.6" rx="1.7" ry="3.7"/>
+  <ellipse cx="142.6" cy="198.4" rx="1.5" ry="3.7"/>
+  <ellipse cx="147.5" cy="197.0" rx="1.3" ry="3.7"/>
+  <ellipse cx="151.6" cy="195.4" rx="1.0" ry="3.7"/>
+  <ellipse cx="154.7" cy="193.7" rx="0.8" ry="3.7"/>
+  <ellipse cx="156.8" cy="191.8" rx="0.5" ry="3.7"/></g>
+<ellipse cx="110" cy="181" rx="52" ry="14" fill="url(#brass)" stroke="#482103" stroke-width="1.5"/>
+<ellipse cx="110" cy="179" rx="52" ry="13" fill="url(#crown)" stroke="url(#burnish)" stroke-width="2.5"/>
+<ellipse cx="110" cy="179" rx="43" ry="10.5" fill="#562807" stroke="#ffcd62"/>
+<path d="M78 179Q80 162 100 158H120Q140 162 142 179C142 190 78 190 78 179" fill="url(#brass)" stroke="#57310e"/>
+<ellipse cx="110" cy="162" rx="18" ry="6" fill="url(#crown)"/>
+<ellipse cx="110" cy="160" rx="13" ry="4.3" fill="#482816" stroke="#eeae31"/>
+<path d="M99 160V154H121V160Q111 164 99 160" fill="#251e1d"/>
+<use href="#bolt" transform="translate(65 187) scale(.76 .83)"/>
+<use href="#bolt" transform="translate(155 187) scale(.76 .83)"/>
+<!-- Hand-blown flared chimney and pool of light -->
+<style>#cold:target ~ .firelight { display:none }</style>
+<g id="cold"/>
+<ellipse cx="110" cy="21" rx="32" ry="6.8" fill="#5e361b" fill-opacity=".26" stroke="url(#rim)" stroke-width="1.55"/>
+<ellipse cx="110" cy="21" rx="30.5" ry="5.8" fill="none" stroke="#44200e" stroke-width="1"/>
+<use href="#globe" fill="url(#glass)" stroke="url(#rim)" stroke-width="1.5"/>
+<g class="firelight">
+<use href="#globe" fill="url(#steam)"/>
+<ellipse cx="110" cy="129" rx="109" ry="126" fill="url(#wick)" opacity=".69"/>
+<ellipse cx="110" cy="133" rx="51" ry="60" fill="url(#wick)" opacity=".95"/>
+<path d="M102 155C82 137 111 117 106 89C112 102 128 124 124 139C122 149 117 153 114 155C110 157 106 156 102 155" fill="url(#flame)"/>
+<path d="M107 156C95 145 108 133 110 115C118 130 122 150 113 156Z" fill="#ffffee"/>
+<path d="M104 156Q107 151 110 147Q111 154 115 156" fill="#fe9826"/>
+</g>
+<path d="M79 22C89 28 129 30 141 22" stroke="url(#rim)" stroke-width="1.5" fill="none"/>
+<path d="M87 27Q92 51 86 74L80 89C85 66 87 40 84 26Z" fill="#fffad0" opacity=".73"/>
+<path d="M91 28C92 45 92 57 90 63M81 25L82 44M139 22Q130 63 152 96M142 165C159 147 154 116 148 103" fill="none" stroke="#fff8b3" stroke-linecap="round" stroke-width="1" opacity=".85"/>
+<path d="M79 87C72 102 63 120 65 136L69 148Q63 115 85 85Z" fill="#fffde3" opacity=".79"/>
+<path d="M63 109Q56 122 60 147M60 126L63 113M79 164L82 169M84 172L89 176M91 179L96 181" fill="none" stroke="#ffffcd" stroke-width="1.8" stroke-linecap="round" opacity=".92"/>
+<path d="M134 25C129 45 134 65 143 76C136 55 135 40 137 25M150 92C161 108 164 143 154 162Q161 136 155 121Z" fill="#ffffdd" opacity=".68"/>
+<path d="M137 73Q142 87 143 91M144 95L147 102M131 149L129 152" fill="none" stroke="#fffec9" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
+<path d="M64 165L69 177Q91 187 113 184C87 187 72 182 69 181Z" fill="#ffdd85"/>
+</svg>

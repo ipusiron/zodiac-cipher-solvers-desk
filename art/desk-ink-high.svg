@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="380" viewBox="0 0 180 380"
+     class="desk-trace" aria-hidden="true" focusable="false" pointer-events="none">
+  <style>@media (forced-colors:active){.desk-trace{display:none}}</style>
+  <defs>
+    <clipPath id="desk-ink-high-panes">
+      <path d="M38.4 311.7L52.8 314.3H60.7V348H53L33.9 345.25Z M95.3 314.3H103L117.75 311.5 122.35 345.3 104.5 348H95.3Z"/>
+    </clipPath>
+    <linearGradient id="desk-ink-high-pool" x1="34" y1="0" x2="123" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#001125" stop-opacity=".23"/>
+      <stop offset="7%" stop-color="#000914" stop-opacity=".77"/>
+      <stop offset="14%" stop-color="#0b3341" stop-opacity=".72"/>
+      <stop offset="19%" stop-color="#010913" stop-opacity=".94"/>
+      <stop offset="28%" stop-color="#011021" stop-opacity=".96"/>
+      <stop offset="72%" stop-color="#011725" stop-opacity=".94"/>
+      <stop offset="79%" stop-color="#021123" stop-opacity=".83"/>
+      <stop offset="88%" stop-color="#010a18" stop-opacity=".97"/>
+      <stop offset="96%" stop-color="#061225" stop-opacity=".83"/>
+      <stop offset="100%" stop-color="#163949" stop-opacity=".56"/>
+    </linearGradient>
+    <linearGradient id="desk-ink-high-line" x1="35" y1="0" x2="122" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#001d2e" stop-opacity="0"/>
+      <stop offset="5%" stop-color="#327686" stop-opacity=".76"/>
+      <stop offset="12%" stop-color="#5097a0"/>
+      <stop offset="19%" stop-color="#2a6771"/>
+      <stop offset="22%" stop-color="#80ada6"/>
+      <stop offset="29%" stop-color="#063c4d" stop-opacity=".35"/>
+      <stop offset="71%" stop-color="#0a353f" stop-opacity=".6"/>
+      <stop offset="78%" stop-color="#317482"/>
+      <stop offset="86%" stop-color="#0a3447"/>
+      <stop offset="95%" stop-color="#458898"/>
+      <stop offset="100%" stop-color="#23464f" stop-opacity=".23"/>
+    </linearGradient>
+    <linearGradient id="desk-ink-high-surface" x2="0" y2="1">
+      <stop offset="0%" stop-color="#010817" stop-opacity=".1"/>
+      <stop offset="28%" stop-color="#000613" stop-opacity=".87"/>
+      <stop offset="58%" stop-color="#114455" stop-opacity=".85"/>
+      <stop offset="80%" stop-color="#052237" stop-opacity=".68"/>
+      <stop offset="100%" stop-color="#03101d" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#desk-ink-high-panes)">
+    <path d="M32 315.5Q44 320.5 65 319H91Q108 320.8 126 314.9V351H32Z" fill="url(#desk-ink-high-pool)"/>
+    <g transform="translate(0 319)">
+      <path d="M32-5.1Q47-.7 66-1.4H93Q111-.7 125-5.2L125 1.7Q106 5.2 93 4.65H64Q42 5 32 1.3Z" fill="url(#desk-ink-high-surface)"/>
+      <path d="M32-3.5Q44 1.5 65 0M91 0Q108 1.8 126-4.1" fill="none" stroke="url(#desk-ink-high-line)" stroke-width="1.85"/>
+      <path d="M39.6-1.35L43.6-.54M45.1-.15L49 .15M53 .6L58.1 .6M97 .5L101.4 .35M111.3-.09L116.6-1.17" fill="none" stroke="#b0e3d8" stroke-width=".8" stroke-linecap="round" opacity=".68"/>
+    </g>
+    <path d="M37 339.7L43 345.6 58 347.1M97 347.26L111.9 345.8 120.2 343.1" stroke="#051329" stroke-width="2.7" opacity=".71" fill="none"/>
+    <path d="M46 345L52.6 346.3 59 346.4M102 346.7L114 345" stroke="#447c82" opacity=".46" stroke-width=".88" fill="none"/>
+    <path d="M41.7 313.7L43.2 314 39 341.8 37.7 342.6Z" fill="#b6ddc9" opacity=".21"/>
+    <path d="M53 314L52.3 349M103 314L106 349M116.4 312L120.7 345" fill="none" stroke="#68aab0" stroke-width=".8" opacity=".32"/>
+  </g>
+</svg>

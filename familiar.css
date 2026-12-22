@@ -1,0 +1,37 @@
+/* Only replace the usual guide when the scene specifies a pose. */
+#story .familiar,
+#story .fam-think,
+#story .fam-surprise,
+#story .fam-joy { display: none; }
+#story:is([data-mood="think"], [data-mood="surprise"], [data-mood="joy"]) .memoGuide.withGuide::after {
+  content: none;
+}
+#story:is([data-mood="think"], [data-mood="surprise"], [data-mood="joy"]) .memoGuide.withGuide .familiar {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+#story[data-mood="think"] .fam-think,
+#story[data-mood="surprise"] .fam-surprise,
+#story[data-mood="joy"] .fam-joy { display: inline; }
+
+/* Single gestures. The seal stays still and the final poses are readable alone. */
+@media (prefers-reduced-motion: no-preference) {
+  #story .fam-body { transform-origin: 48% 65%; }
+  #story .fam-hand { transform-origin: 47% 49%; }
+  #story[data-mood="think"] .fam-body { animation: fam-ponder .72s ease-in-out; }
+  #story[data-mood="surprise"] .fam-body { animation: fam-startle .5s ease-out; }
+  #story[data-mood="joy"] .fam-hand { animation: fam-wave .72s ease-in-out; }
+  #story[data-mood="joy"] .fam-stars { animation: fam-shine .8s ease-out; }
+}
+@keyframes fam-ponder { 45% { transform: rotate(-6deg); } }
+@keyframes fam-startle {
+  32% { transform: translate(3%, -4%) rotate(4deg); }
+  72% { transform: translateY(1%); }
+}
+@keyframes fam-wave {
+  25%, 74% { transform: rotate(9deg); }
+  50% { transform: rotate(-4deg); }
+}
+@keyframes fam-shine { 0%, 55% { opacity: .35; } 30%, 90% { opacity: 1; } }

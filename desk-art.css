@@ -1,0 +1,24 @@
+/* Only decorative layers. The original scene and the buttons retain their own layout. */
+:root{--desk-art-ready:1}
+.deskArt{
+  position:absolute;
+  display:block;
+  pointer-events:none;
+  user-select:none;
+  background:var(--desk-image,none) center/100% 100% no-repeat;
+}
+.deskArt[data-art="oil"],.deskArt[data-art="review"],#letters .mail .deskArt{inset:0}
+.deskArt[data-art="mail"]{width:96px;height:22px}
+.deskArt[data-art="memo"]{width:72px;height:50px}
+.deskArt[data-art="backing"]{width:72px;height:30px}
+.deskArt[data-art="ribbon"]{width:12px;height:22px}
+.deskArt[hidden],body:is(.opening,.finale) .deskArt,body:has(#deskEnding[open]) .deskArt{display:none!important}
+@media (max-width:430px){
+  .scene .deskArt{display:none!important}
+}
+@media (min-width:431px){
+  #letters .mail .deskArt{display:none!important}
+}
+@media (forced-colors:active){
+  .deskArt{display:none!important}
+}

@@ -1,0 +1,1623 @@
+/* Walnut, brass and ink. The window and desk stay in place across letters. */
+:root{--night:#0b1723;--ink:#222b2c;--teal:#155655;--claret:#9c3524;--faded:#64472f;--serif:Georgia,"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{min-height:100%;background:#140e0c}
+body{margin:0;isolation:isolate;color:var(--ink);min-height:100svh;font:500 16px/1.6 "Yu Gothic UI","Hiragino Kaku Gothic ProN","Meiryo",system-ui,sans-serif}
+button,input{font:inherit;color:inherit;touch-action:manipulation}
+button{min-height:44px;padding:7px 14px;display:inline-flex;align-items:center;justify-content:center;gap:7px;vertical-align:middle;font-weight:700;border:1px solid #825f3c95;border-radius:5px;background:linear-gradient(#fff5d8cf,#f0d8a6a6);cursor:pointer;box-shadow:inset 0 1px #fff8df80,0 2px 1px #6c3e1e38;transition:background-color .18s,color .18s,filter .17s}
+/* Hover looks only where a pointer hovers. A touch screen keeps :hover where it was tapped, and the next page's button
+   under that spot would look lit. So for every :hover below and in story.css, post.css and clues.css; focus looks stay. */
+@media (hover:hover){
+  button:not(:disabled):hover{filter:brightness(1.09)}
+  button:not(:disabled):where(:not([aria-pressed=true])):hover{background-color:#fbda97}
+}
+button:active:not(:disabled){box-shadow:inset 0 2px 5px #240e0a52;translate:0 1px}
+button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #075f9c;outline-offset:3px;box-shadow:0 0 0 6px #ffe8ad}
+h1:focus,h2:focus{outline:0;box-shadow:none}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);line-height:1.34;text-wrap:balance}
+/* Japanese headings wrap between phrases where the browser can (Chromium), not inside a word such as 場所. */
+:is(h1,h2,h3):lang(ja){word-break:auto-phrase}
+h2{font-size:clamp(21px,2.05vw,27px)}
+a{color:#10504e}
+.icon{width:1.19em;height:1.19em;flex:none}
+button.primary{color:#fff7d9;background:linear-gradient(168deg,#215f5b,#0e4242 72%);box-shadow:0 2px 0 #172928,0 4px 9px #54331342,inset 0 0 0 3px #0e4546,inset 0 0 0 4px #f7d69960;border:1px solid #153e3c}
+@media (hover:hover){button.primary:hover{filter:brightness(1.18)}}
+.opening{overflow-x:clip}
+.scene{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;background:var(--night);--sill:clamp(128px,21vh,210px)}
+.opening .scene,.finale .scene{--sill:clamp(178px,31vh,335px)}
+.window{height:var(--sill);position:relative;background:linear-gradient(180deg,#07121f,#162a42 42%,#536880);overflow:hidden}
+.window:after{content:"";position:absolute;inset:0;background:linear-gradient(#091220b0 0%,transparent 48%),linear-gradient(90deg,#110e12c9 0,transparent 10%,transparent 90%,#0e0d12c9);box-shadow:inset 0 -11px 6px #120e0c}
+.bay,.stars,.sunrise{position:absolute;inset:0}
+.bay{background:url(art/bay.svg) center bottom/100% 90% no-repeat;transition:filter 3s}
+.stars{background:radial-gradient(1px 1px at 21% 29%,#fff7d5,transparent),radial-gradient(1.6px 1.6px at 48% 60%,#ffebc6,transparent),radial-gradient(1px 1px at 70% 14%,#fef0cd,transparent),radial-gradient(1.2px 1.2px at 81% 66%,#d6e9ff,transparent);background-size:227px 133px,192px 123px,171px 109px,157px 173px;opacity:.86;transition:opacity 3s}
+.moon{position:absolute;right:15%;top:29%;width:clamp(32px,4vw,59px);aspect-ratio:1;border-radius:50%;box-shadow:-10px 5px 0 -2px #ffe7aa;filter:drop-shadow(0 0 12px #ffeabf88);transform:rotate(-28deg);transition:opacity 2s}
+.sunrise{background:radial-gradient(circle at 82% 66%,#fffedd 0 2%,#ffdf96 3%,transparent 19%),linear-gradient(#395b7b 3%,#c38776 32%,#ffdba1 68%);opacity:0;transition:opacity 4s}
+.dawn .sunrise{opacity:1}
+.dawn .window{transition:height 1.7s}
+#beat{scroll-margin-top:10px}
+.dawn .moon,.dawn .stars{opacity:0}
+.dawn .bay{filter:sepia(.45) brightness(1.45)}
+.wood{position:absolute;inset:var(--sill) 0 0;background:radial-gradient(ellipse at 32% 5%,#8b5830a6,transparent 62%),linear-gradient(135deg,#482c20,#38211b 65%,#271b18);border-top:6px solid #3a2115;box-shadow:0 -4px 0 #170e09,0 -6px 0 #6e4931,0 -11px 4px #190e0a,inset 0 12px 10px #1a0f0ddd;transition:filter 3s}
+.wood:before,.wood:after{content:"";position:absolute;inset:0}
+.wood:before{background:repeating-linear-gradient(0deg,#0d0706 0 2px,#d59757a6 3px,transparent 4px 110px),url(art/wood.svg);mix-blend-mode:overlay;opacity:.58}
+.wood:after{background:radial-gradient(ellipse at 48% 28%,transparent 28%,#130d0b30 56%,#080508ce 100%)}
+.glow{position:absolute;inset:0;background:radial-gradient(ellipse at 13% 42%,#ef9f336e,transparent 43%);opacity:.84;animation:breathe 4.6s ease-in-out infinite alternate}
+.lamp,.quill{position:absolute;filter:drop-shadow(8px 18px 11px #100b0ad4)}
+.lamp{width:clamp(160px,17vw,286px);left:calc(50% - min(50vw,835px));top:calc(var(--sill) - 58px);transform:translateX(-36%)}
+.opening:not(.ignite) .lamp{filter:brightness(.69) saturate(.7) drop-shadow(6px 20px 12px #130906)}
+.opening:not(.ignite) .glow{filter:brightness(.45)}
+.lamp img{display:block;width:100%;position:relative}
+.lamp i,.lamp:after{position:absolute;content:"";left:50%;top:37.7%;width:192%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,#fff1b8,#ec9c37b5 17%,#ebb04f45 45%,transparent 100%);animation:breathe 3.3s ease-in-out infinite alternate}
+.lamp:after{width:58%;background:radial-gradient(closest-side,#fffdeacf,#ffd06466 36%,transparent)}
+.quill{width:clamp(125px,14vw,235px);right:calc(50% - min(50vw,830px));bottom:5%;transform:translateX(30%) rotate(4deg)}
+.opening .lamp,.finale .lamp{left:max(3vw,50% - 675px);transform:rotate(-3deg);top:calc(var(--sill) - 13vh)}
+.opening .quill,.finale .quill{right:max(4vw,50% - 657px);transform:rotate(7deg);bottom:10%}
+.dawn .wood{filter:brightness(1.5) saturate(.82)}
+.dawn .lamp{filter:brightness(.86)}
+#dust i{position:absolute;background:#ffdfa3;border-radius:50%;width:2px;height:2px;opacity:.2;box-shadow:0 0 6px 1px #ffcc66;animation:mote 14s linear infinite}
+@keyframes mote{0%{transform:translate(0,10vh);opacity:0}42%{opacity:.68}100%{transform:translate(40px,-9vh);opacity:0}}
+@keyframes breathe{0%,46%{opacity:.86}28%,65%{opacity:1}79%{opacity:.79}100%{opacity:.91}}
+@keyframes fire{0%{filter:brightness(.88)}42%{filter:brightness(1.8)}100%{filter:brightness(1)}}
+.ignite .lamp{animation:fire .9s ease-out}
+header{display:flex;align-items:center;justify-content:space-between;width:min(1510px,100%);margin:0 auto;padding:14px clamp(20px,4vw,72px);gap:16px;color:#ffe5aa;text-shadow:0 2px 4px #000}
+.brand,.controls,.flex,.start,.instrument,.transport,.again,footer,.moves,.loupe{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font:700 18px/1.4 var(--serif);letter-spacing:.045em;min-width:0;overflow-wrap:anywhere}
+.brand img{width:44px}
+#titleHome{flex-direction:column;gap:1px;font:inherit;letter-spacing:inherit;min-width:0;line-height:1.25;background:transparent;box-shadow:none;border:0;text-shadow:inherit;padding:1px 3px}
+#homeLabel{font:600 13px/1.35 system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;letter-spacing:0}
+#titleHome:focus-visible{background:#14282ed9;color:#fff4d9}
+@media (hover:hover){#titleHome:hover{background:#14282ed9;color:#fff4d9}}
+.controls{gap:7px;flex-wrap:wrap;justify-content:center}
+.controls .onOff{font:700 1em/1.4 var(--mono);flex:none;width:3.1ch;text-align:center}
+.controls [aria-pressed=true] .onOff{text-decoration:underline;text-underline-offset:3px}
+.controls [aria-disabled=true]{border-style:dashed}
+header button:focus-visible,footer button:focus-visible,.outbound a:focus-visible{
+  outline:3px solid #ffe298;outline-offset:-4px;box-shadow:0 0 0 1px #101b27
+}
+@media(forced-colors:active){
+  header button:focus-visible,footer button:focus-visible,.outbound a:focus-visible{outline-color:Highlight}
+  header button .icon{color:ButtonText;stroke:ButtonText;forced-color-adjust:none}
+  header button:disabled .icon{color:GrayText;stroke:GrayText}
+}
+.controls button,footer button{background:#101b27bd;color:#ffe8bc;box-shadow:none;font-size:14px;border:1px solid #e8c68969;min-width:48px;padding:7px 12px}
+@media (hover:hover){:is(.controls,footer) button:not(:disabled):hover{background-color:#3a444c}}
+main{width:min(1060px,91vw);max-width:100%;margin:auto;padding:0 0 26px}
+.opening main,.finale main{display:grid;align-content:center;min-height:calc(100svh - 78px);padding:64px 0 46px}
+.paper,.underlay,.cipherpeek,.letter,.dialog-title{background:radial-gradient(ellipse at 38% 19%,#fff9e4e0,transparent 80%),url(art/grain.svg),#f0deb8;background-blend-mode:normal,multiply,normal}
+.paper,.cipherpeek,.underlay,dialog{position:relative;box-shadow:0 1px 0 #8a6942,0 3px 3px #1f100c65,2px 14px 19px #170c09a1,inset 0 0 24px #98501926;border:1px solid #b38c59;border-radius:3px 6px 4px 6px/6px 4px 8px 3px}
+.packet{width:min(635px,64vw);margin:0 auto;position:relative}
+.underlay,.cipherpeek{position:absolute;pointer-events:none}
+.underlay{inset:4% 6% 4% -5%;transform:rotate(-7deg);background-color:#c6a170;background-image:linear-gradient(146deg,transparent 49.5%,#6c4828 49.7%,transparent 50%),url(art/grain.svg)}
+.cipherpeek{inset:-1% -6% 9% 47%;transform:rotate(10deg);padding:30px 17px;display:grid;grid-template-columns:repeat(10,1fr);place-items:center;color:#334361;overflow:hidden}
+.cipherpeek .ideogram{width:100%;height:auto}
+.invitation{overflow-wrap:anywhere;padding:14px;text-align:center;box-shadow:0 4px 7px #3519077a,0 25px 45px #160f0b91,inset 0 0 34px #88401636}
+.border{container:invitation / inline-size;border:1px solid #9668399c;outline:1px solid #96683973;outline-offset:-6px;position:relative;padding:48px 26px 26px}
+.wax{position:absolute;top:-53px;left:50%;transform:translateX(-50%) rotate(-13deg);width:73px;aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(circle at 34% 36%,#c94e2f,#962418 48%,#61160d 61%,#c1523b 63%,#7c1b13 71%);border:2px solid #802216;border-radius:49% 46% 48% 43%/44% 52% 45% 53%;box-shadow:1px 4px 5px #4c1c108c,inset 1px 3px 2px #ffab6eaa,0 2px 0 #6f1a14}
+.wax img{width:78%;opacity:.91;filter:drop-shadow(1px 1px 0 #4a100a)}
+.rubber{position:absolute;right:4%;top:2%;display:grid;place-content:center;width:83px;aspect-ratio:1;border:3px double;border-radius:50%;transform:rotate(17deg);color:#9e4934;opacity:.72;font:bold 8.5px/1.6 var(--mono);letter-spacing:0}
+.rubber em{display:block;border-block:1px solid;font:700 15px var(--mono);letter-spacing:.15em}
+.eyebrow,.fine,.edition{font:700 13px/1.5 var(--mono);letter-spacing:.12em;color:#8b4127}
+.invitation h1{font:500 clamp(45px,5.25vw,74px)/.99 var(--serif);letter-spacing:-.055em;color:#142c30;margin:14px 0;text-shadow:0 1px #fff6df}
+.invitation h1 span{display:block;font-style:italic;font-size:.95em}
+.subtitle{font:700 18px/1.6 var(--serif);letter-spacing:.13em}
+.divider{display:flex;align-items:center;justify-content:center;gap:10px;color:#986c39;margin:10px 0}
+.divider i{height:1px;background:linear-gradient(90deg,transparent,#a2723c);width:24%}
+.divider i:last-child{transform:rotate(180deg)}
+.hook{font:600 17px/1.85 var(--serif);color:#483625}
+#resumePlace{margin-inline:auto;display:grid;justify-items:center;gap:3px;overflow-wrap:anywhere}
+#resumePlace span{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:700;color:var(--faded);letter-spacing:.04em}
+#resumePlace span::before,#resumePlace span::after{content:"";width:1.15em;border-top:1px solid currentColor}
+#resumePlace strong{font:700 clamp(18px,2vw,21px)/1.45 var(--serif);color:var(--ink);max-width:100%;text-wrap:balance}
+#resumePlace+.start{margin-top:16px}
+.start{margin:24px auto 14px;justify-content:center;gap:12px;flex-wrap:wrap}
+.start button{min-height:52px;min-width:185px;font-size:16px}
+.disclaimer{font-size:14px;color:#503824;text-wrap:pretty}
+.disclaimer:lang(ja){word-break:auto-phrase}
+.edition{display:block;font-size:14px;margin-top:10px;letter-spacing:.06em;text-wrap:balance}
+.edition span+span::before{content:" · "}
+@container invitation (max-width:28em){
+  .rubber{display:none}
+  .edition span{display:block}
+  .edition span+span::before{content:none}
+}
+@media(min-width:770px) and (max-width:1060px){
+  .opening .cipherpeek{transform-origin:right top}
+}
+.ignite .invitation{animation:unseal .88s both}
+@keyframes unseal{35%{transform:translateY(-7px);filter:brightness(1.12)}100%{transform:translateY(30px) rotate(2deg);opacity:0}}
+/* Unsealed pages */
+#jumpEnd{display:none}
+#letters{display:flex;justify-content:center;gap:14px;position:relative;z-index:1;margin:7px auto 23px}
+.letter{position:relative;min-height:65px;justify-content:flex-start;padding:6px 24px 6px 14px;gap:15px;color:#452d1b;font:700 16px/1.2 var(--serif);background-color:#d9bb89;box-shadow:0 5px 5px #110a08ad,inset 0 0 8px #81441347;border-color:#ba915d}
+.letter:nth-child(odd){transform:rotate(-1deg)}
+.letter:nth-child(2){transform:rotate(1.4deg)}
+.letter small{display:block;margin-bottom:3px;color:#804026;font:700 13px var(--mono);text-align:start}
+.letter[aria-current]{background-color:#feeec6;outline:2px solid #ffd479;outline-offset:2px}
+.letter[aria-current]:after{content:"";position:absolute;bottom:-11px;left:calc(50% - 8px);border-top:9px solid #ffc962;border-inline:8px solid transparent}
+.mail{width:48px;height:33px;display:grid;place-items:center;background:linear-gradient(32deg,transparent 49%,#ba905c 50%,transparent 52%),linear-gradient(-32deg,transparent 49%,#ba905c 50%,transparent 52%),#e5c28a;border:1px solid #956738;box-shadow:0 2px 3px #804a2557;position:relative}
+.mail:before{content:"";position:absolute;inset:0;background:linear-gradient(#fff1cc,#e5bb7e);clip-path:polygon(0 0,50% 59%,100% 0)}
+.mail i{width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 41% 37%,#cc5130,#952417 59%,#75160f 60%,#c55b33);box-shadow:1px 2px 2px #7c3c2f77;position:relative;display:grid;place-content:center;color:#fff}
+.mail i:has(svg){background:#124946}
+.mail .icon{width:13px}
+/* Five or six envelopes (data-count, letterTray): four practice letters, the case files, and the finale (or Z340 set
+   aside). Up to 1139px they take two rows, the practices above, the case files and the finale below; wider screens
+   keep one row, where English titles stay within two lines. In two rows the mark under the current envelope is left to
+   the second row (above, it would point at an envelope, not at the desk), and the wide envelopes below lean less.
+   An attribute, not :has(): WebKit may keep the old layout after the window is resized across the width. */
+@media(max-width:1139px){
+  #game>#letters[data-count]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px}
+  #game>#letters[data-count]>:is(#dossiers,#parked,[data-doc="6"]){grid-column:span 2}
+  #game>#letters[data-count]>#dossiers:last-child{grid-column:1/-1}
+  #game>#letters[data-count]>.letter:nth-child(-n+4)[aria-current]:after{content:none}
+  #game>#letters[data-count]>#dossiers{transform:rotate(-.3deg)}
+  #game>#letters[data-count]>[data-doc="6"]{transform:rotate(.4deg)}
+  #game>#letters[data-count]>#parked{transform:rotate(1deg)}
+}
+/* Japanese titles wrap only where letterTray allows it (after の), never inside a word. */
+html[lang=ja] .letter{word-break:keep-all}
+#deck{display:grid;grid-template-columns:1fr 1.05fr;gap:20px;align-items:start;scroll-margin-top:6px}
+#deck article{padding:24px 28px;min-width:0}
+.manuscript{background-color:#eddbb6}
+.notebook{background-color:#f7eccf}
+.sheetTitle{display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:3px double #74543075;padding-bottom:12px}
+.sheetTitle h1{font-size:clamp(22px,2.3vw,32px);color:#203637;letter-spacing:.035em}
+.fine{font-size:13px;letter-spacing:.1em}
+.pin{position:absolute;right:13px;top:-13px;pointer-events:none;width:16px;height:46px;border:3px solid #937343;border-radius:10px;transform:rotate(10deg);border-top-color:#f7d78d;box-shadow:1px 1px 2px #6e3c1c80,inset 1px 1px 2px #71422180}
+#helper{background:#293430;color:#ffecba;font-size:14px;border:1px solid #624426;padding:2px 12px 2px 5px;border-radius:40px}
+#helper img{width:49px;height:49px;margin:-6px -4px -6px -3px;filter:drop-shadow(0 0 4px #ffc94760);animation:float 4s ease-in-out infinite alternate}
+#helper[aria-expanded=true]:has(img){position:relative;background:#142b30;border-color:#876334}
+#helper[aria-expanded=true] img{visibility:hidden;animation:none}
+#helper[aria-expanded=true]:has(img)::before{content:"";position:absolute;left:18%;width:15px;aspect-ratio:1;background:#ffe69f;clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%)}
+#helper.glimmer{animation:signal 2s 2}
+@keyframes float{to{transform:translateY(-3px) rotate(-7deg)}}
+@keyframes signal{50%{box-shadow:0 0 12px 4px #ffa51d}}
+#advice{font-size:15px;padding:10px 14px;background:#fff1b3;margin:10px 0;border-left:3px solid #8f411f;box-shadow:1px 2px 5px #51382933}
+#advice b{color:#6f341a}
+/* The guide appears just once, facing the note. Keep it in place as the text changes. */
+#advice.withGuide,.memoGuide.withGuide{
+  display:grid;grid-template-columns:minmax(0,1fr) min(34%,144px);align-items:center;gap:6px;padding:6px;
+  background:radial-gradient(circle at 84% 48%,#45504a,#192d33 40%,#122127);
+  border:1px solid #77542a;border-radius:9px;box-shadow:inset 0 0 0 2px #192d33,inset 0 0 0 3px #c19b5459,1px 2px 5px #51382933
+}
+#advice.withGuide::after,.memoGuide.withGuide::after{
+  content:"";width:100%;aspect-ratio:1;background:url("art/guide.svg") center/contain no-repeat;pointer-events:none
+}
+#advice.withGuide .speech,.memoGuide.withGuide .speech{position:relative;padding:7px 10px;background:#fff2ce;border-radius:5px;line-height:1.55;overflow-wrap:anywhere}
+#advice.withGuide .speech::after,.memoGuide.withGuide .speech::after{content:"";position:absolute;right:-6px;top:calc(50% - 7px);width:8px;height:14px;background:#fff2ce;clip-path:polygon(0 0,100% 50%,0 100%)}
+#advice.withGuide b{display:block;margin-bottom:2px}
+#advice.withGuide button{display:flex;margin:2px 0 -3px;padding:3px 0;min-height:44px}
+@media(prefers-reduced-motion:no-preference){
+  #advice.withGuide::after,.memoGuide.withGuide::after{animation:summon .48s ease-out both}
+}
+@keyframes summon{
+  from{transform:translateY(-12%) scale(.48) rotate(14deg);opacity:0}
+  75%{transform:scale(1.025) rotate(-3deg);opacity:1}
+  to{transform:none;opacity:1}
+}
+#advice button,.textLink{border:none;background:none;text-decoration:underline;text-underline-offset:4px;box-shadow:none;padding:3px 4px;color:#17514e}
+#gridBox{display:grid;place-items:center;margin:16px auto;position:relative;background:linear-gradient(#926e3616 1px,transparent 1px),linear-gradient(90deg,#926e3616 1px,transparent 1px);background-size:24px 24px}
+.chart{width:100%;height:auto;display:block;max-height:clamp(340px,52vh,550px);overflow:visible}
+[data-stage="4"] .chart{margin:18px auto}
+.cell{cursor:crosshair;color:#1a3046}
+.glyph,.ideogram{fill:none;stroke:currentColor;stroke-width:2.2}
+.ideogram{vertical-align:middle;width:24px;height:24px}
+.ink-ring{fill:none;stroke:none}
+.cell.selected .ink-ring{stroke:#a53624;stroke-width:1.7;fill:#fdda8499}
+@media (hover:hover){.cell:hover .ink-ring{stroke:#a53624;stroke-width:1.7;fill:#fdda8499}}
+.cell.point .ink-ring{stroke-width:3;stroke:#0e5658}
+.plain{stroke:none;fill:#17363b;font:700 21px var(--mono);visibility:hidden}
+.sampled .ink-ring{fill:#ffde88;stroke-width:1;stroke:#a93821}
+.cell.decoded .glyph{visibility:hidden}
+.cell.decoded .plain{visibility:visible;animation:bleed .43s ease-out}
+.cell.decoded.active .ink-ring,.cell.decoded.evidence .ink-ring{fill:#ffdf9d;stroke:#aa3321;stroke-width:2}
+.cell.decoded.active .ink-ring{stroke-width:3;stroke-dasharray:9 2;fill:#fff1a7}
+.cell.selected .ink-ring{stroke:#9a2016;stroke-width:2;stroke-dasharray:4 2}
+.division{stroke:#532f18;stroke-width:1.7;stroke-dasharray:5 4;opacity:.82}
+.traces path{fill:none;stroke:#b5391f;stroke-linecap:round;stroke-width:5;opacity:.74}
+.traces path.wrap{stroke-width:3;stroke-dasharray:3 4}
+.traces path.sample{stroke-width:3;opacity:.66}
+.traces path.tracing{stroke-dasharray:64;animation:draw .23s ease-out both}
+.traces path.proofLine{stroke:#a83216;stroke-width:4}
+/* A counted pair that goes on to the next row (ink.js counted): its two lines and their heads in one group at the lines'
+   opacity, so a head and its line do not darken where they meet. */
+.traces .split{opacity:.66}
+.traces .split path{opacity:1}
+.traces .split path.head{fill:#b5391f;stroke:none}
+/* Two or more such pairs: the same number beside the two heads of a pair, just outside the paper (ink.js counted, V1-7).
+   The rust of the lines, darker, so the small digits read on the paper's margin. */
+.traces .pairTags text{font:700 13px system-ui,sans-serif;fill:#8e2a14}
+@keyframes draw{from{stroke-dashoffset:64}to{stroke-dashoffset:0}}
+@keyframes bleed{0%{opacity:.2;filter:blur(3px)}45%{fill:#97321e;opacity:1}100%{filter:blur(0)}}
+.traveler{position:fixed;pointer-events:none;z-index:4;font:bold 19px var(--mono);color:#932913;text-shadow:0 1px 2px #ffe2a2,0 0 6px #ffd47d}
+.instrument{padding-top:13px;border-top:1px solid #86623255}
+.instrument button,.transport button,.again button{flex:1;font-size:15px}
+#lens{border-top:1px solid #90663e77;margin-top:12px;padding-top:8px;font-size:14px}
+.loupe,.moves{gap:4px;justify-content:center;margin-top:8px}
+.loupe button,.moves button{padding:2px;min-width:44px;width:18%}
+.loupe .ideogram{width:32px;height:32px}
+.loupe [aria-pressed=true]{background:#184a49;color:#fff5d4}
+#question,#beat,.sheetTitle h1{color:#17373b}
+#question{padding-right:13px}
+#premise,#proof,#conclusion{margin-top:9px;font-size:15px;line-height:1.62}
+#premise{min-height:3.25em}
+.type{font-family:var(--mono);letter-spacing:.035em;overflow-wrap:anywhere}
+#graph{background-color:#fffae363;background-image:linear-gradient(#19554b15 1px,transparent 1px),linear-gradient(90deg,#19554b15 1px,transparent 1px);background-size:14px 14px;border:1px solid #84643354;padding:9px 10px 29px;margin:16px 0 9px}
+.legend{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:700}
+.legend span{font-size:13px;color:#644b36}
+.bars{display:flex;margin-top:7px;height:clamp(90px,15vh,144px);border-bottom:2px solid #4d5040}
+button.bar{flex:1;min-width:0;height:100%;padding:0;border:0;position:relative;display:block;box-shadow:none;background:transparent}
+.bar i{position:absolute;bottom:0;left:13%;width:74%;height:var(--h);border-radius:2px 1px 0 0;background:repeating-linear-gradient(144deg,#225757 0 2px,#245d58 2px 4px);opacity:.91;transform-origin:bottom;animation:rise .7s ease both}
+@keyframes rise{from{transform:scaleY(.03)}to{transform:scaleY(1)}}
+.bar small{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);font:700 12px var(--mono)}
+.bar[aria-pressed=true] i{background:#b23b1c;outline:1px solid #9b371f}
+.bar[aria-pressed=true]:before{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--h) + 3px);border-top:6px solid #982e19;border-inline:5px solid transparent}
+/* Keep the solid marker on the chosen column while the pointer explores. */
+:root{--control-focus:#075f9c;--control-cream:#fff7df;--control-border:#82623e;--control-hover:#ffedb9}
+.bars{counter-reset:column-index}
+.bars button.bar{border-radius:2px;transition:none;counter-increment:column-index}
+/* Keep the chosen ordinal legible even between labelled ticks. */
+.bars .bar[aria-pressed=true]::after{
+  content:counter(column-index);position:absolute;top:calc(100% + 3px);left:50%;transform:translateX(-50%);
+  min-width:20px;font:700 12px/16px var(--mono);padding-inline:2px;border-radius:3px;
+  color:var(--control-cream);background:#84321d;pointer-events:none
+}
+.bars .bar[aria-pressed=true]:first-child::after{left:0;transform:none}
+.bars .bar[aria-pressed=true]:last-child::after{left:auto;right:0;transform:none}
+.bars .bar[aria-pressed=true] small,
+.bars .bar[aria-pressed=true]+.bar small,
+.bars .bar:has(+.bar[aria-pressed=true]) small{visibility:hidden}
+@media(max-width:860px){
+  .bars .bar[aria-pressed=true]+.bar+.bar small,
+  .bars .bar:has(+.bar+.bar[aria-pressed=true]) small{visibility:hidden}
+}
+.bars button.bar:active{translate:none}
+.bars .bar[aria-pressed=true] i{background:repeating-linear-gradient(135deg,#91311b 0 4px,#c65b30 4px 6px);opacity:1}
+.bars .bar[aria-pressed=true]:before{border-top-width:7px}
+@media (hover:hover){
+  .bars button.bar:not(:disabled):hover{background:transparent;filter:none}
+  .bars button.bar:not(:disabled):not([aria-pressed=true]):hover:not(:focus-visible){background:#82501218;outline:1px dashed var(--control-border);outline-offset:-1px}
+  .bars button.bar:not([aria-pressed=true]):hover i{background:#103f3e;opacity:1}
+}
+.bars button.bar:focus-visible{z-index:2;outline:2px solid var(--control-focus);outline-offset:0;box-shadow:inset 0 0 0 1px var(--control-cream)}
+.bars .bar:focus-visible i{box-shadow:inset 0 0 0 1px var(--control-cream)}
+.dial{display:flex;align-items:center;gap:12px}
+.dial button{width:44px;flex:none;font:700 23px var(--mono);padding:4px}
+#range{touch-action:none;margin:0;min-width:0;flex:1;appearance:none;background:linear-gradient(#503a26,#967448 60%,#ffefc2 92%) no-repeat center/100% 8px;height:44px;cursor:pointer;padding:0}
+#range::-webkit-slider-thumb{appearance:none;width:30px;height:30px;border-radius:100%;border:2px solid #54351e;background:radial-gradient(circle,#755632 3%,transparent 8%,transparent 50%,#85623a 54%,#fed689 62%,#825429 74%),conic-gradient(#e5b772,#8f5624,#ffe4a5,#ab692e,#fce5a9,#e5b772);box-shadow:0 3px 5px #54361d85}
+#range::-moz-range-thumb{width:26px;height:26px;border-radius:100%;border:2px solid #55351e;background:radial-gradient(circle,#815227 10%,#ffdc92 35%,#93642e);box-shadow:0 3px 5px #54361d85}
+#reading{margin:11px 0 7px;border-top:1px solid #85623b68;padding-top:5px}
+.numbers,.some{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:650}
+.numbers span,.some span{margin-left:auto}
+.numbers strong{font:bold 25px var(--mono);color:#993819}
+.some{font-size:14px;gap:1px;padding:4px 0}
+.some b{font-size:17px;color:#0e4d4d}
+.direction,.observation{color:#543a24;font-size:14px;text-align:center;padding:9px 0}
+.direction{margin-top:14px;border-block:1px dashed #ae8457}
+#compare,#nextLetter{width:100%}
+#counter{padding-right:18px;font:bold 15px var(--mono);white-space:nowrap;flex:none}
+progress{height:6px;width:100%;display:block;accent-color:var(--teal);margin:12px 0;background:#ccb48d;border:none}
+progress::-webkit-progress-bar{background:#ccb48d}
+progress::-webkit-progress-value{background:var(--teal)}
+.transport{margin-bottom:18px}
+.transport button{padding-inline:6px}
+.complete .transport{display:none}
+#translated{font:bold 19px/1.65 var(--mono);overflow:auto;max-height:10em;position:relative;margin:14px 0 8px;padding:9px 0;border-block:1px solid #a0825b73;color:#173234;overflow-wrap:anywhere;background:repeating-linear-gradient(transparent 0 calc(1.65em - 1px),#46727126 calc(1.65em - 1px) 1.65em) 0 9px}
+#translated.complete,.complete #translated{max-height:none;overflow:visible}
+#translated .word{display:inline-block;white-space:nowrap}
+#translated .character,#translated .punct{visibility:hidden}
+#translated .shown{visibility:visible;animation:imprint .4s ease}
+.target,mark{background:#f1cd7b;color:#861e11;box-shadow:0 1px #a3331b}
+@keyframes imprint{0%{color:#b93c21;text-shadow:0 0 4px #b23b19}100%{text-shadow:none}}
+[data-stage="6"] #translated{font-size:16px}
+#after{margin-top:15px}
+.again{margin-top:10px}
+.again button{padding-inline:5px}
+footer{justify-content:center;margin:20px auto 0;flex-wrap:wrap}
+#notice{background:#162327e8;color:#ffeaaf;text-align:center;padding:5px}
+#notice:empty,#optionNotice:empty{display:none}
+#box[data-view=first] #close{font-size:14px;flex-shrink:0;padding:6px 9px;width:auto}
+.dialog-title{gap:8px;overflow-wrap:anywhere}
+#close{flex-shrink:0}
+#box{scroll-padding-top:68px}
+#box .preferences{display:grid;gap:8px;margin-block-end:12px}
+.preferences button{justify-content:space-between;font-size:16px;gap:8px}
+.preferences b{min-width:4.2em;border:1px solid currentColor;border-radius:2em;
+  font:700 14px/1.7 var(--mono);color:var(--faded)}
+.preferences [aria-pressed=true] b{color:var(--control-cream);background:var(--teal);border-color:var(--teal)}
+.preferences #optionMotion:disabled{opacity:1;color:var(--faded);border-style:dashed;background:none;box-shadow:none}
+#optionNotice{background:#fff4cb;border-left:3px solid var(--claret);padding:8px 12px;font-size:14px}
+#box #reset{color:#802d20;border-color:currentColor}
+#box #resetPanel{margin-top:12px}
+#box[data-view=options] #review{margin-bottom:8px}
+@media(forced-colors:active){
+  .preferences [aria-pressed=true] b{border:3px double Highlight}
+}
+@media(max-height:420px){
+  #box[open][data-view=first]:has(#begin){max-height:96svh}
+  #box[data-view=first] #boxBody{text-align:left}
+}
+dialog{width:min(560px,94vw);max-height:86svh;background:#faedd0;color:var(--ink);padding:0;border:1px solid #745332}
+dialog:modal{position:fixed;overscroll-behavior:contain}
+dialog::backdrop{background:#050b11b0}
+.dialog-title{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;padding:9px 18px;border-bottom:1px solid #aa895e;z-index:2}
+.dialog-title h2{font-size:21px}
+#close{font-size:24px;width:44px;padding:0}
+#boxBody{padding:20px;line-height:1.75;overflow-wrap:anywhere}
+#boxBody p,#boxBody h3,#boxBody hr{margin:0 0 15px}
+#boxBody h3{margin-top:20px}
+#scan{max-height:43vh;overflow:auto;text-align:center;background:#3c2f23;margin:12px 0}
+#scan img{height:auto;display:block;margin:auto}
+#scan:not(.large) img{width:auto;max-width:100%;max-height:43vh;object-fit:contain}
+.keys,.freq{display:grid;grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:5px;font:700 15px/1.8 var(--mono)}
+.keys>span,.freq span{padding:4px;text-align:center;border:1px solid #99704957}
+/* One pair at the edge drawn both ways, in the Counting window (ink.js edgeFigure), with the paper's own lines, heads
+   and rings (.traces path.sample, .traces .split, .sampled .ink-ring). */
+.edgeFigure{margin:0 auto 15px;max-width:380px}
+.edgeFigure svg{display:block;width:100%;height:auto}
+.edgeFigure .sheet{fill:#fffaea;stroke:#8b6a43;stroke-width:1}
+.edgeFigure .dot{fill:#1a3046}
+.edgeFigure .ring{fill:#ffde88;stroke:#a93821;stroke-width:1}
+.edgeFigure .pair{opacity:.66}
+.edgeFigure .line{fill:none;stroke:#b5391f;stroke-width:3;stroke-linecap:round}
+.edgeFigure .head{fill:#b5391f}
+.edgeFigure .equals{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+@media(forced-colors:active){
+  .edgeFigure .sheet{fill:Canvas;stroke:CanvasText}
+  .edgeFigure .dot{fill:CanvasText}
+  .edgeFigure .ring{fill:Canvas;stroke:Highlight}
+  .edgeFigure .line{stroke:Highlight}
+  .edgeFigure .head{fill:Highlight}
+  .edgeFigure .equals{stroke:CanvasText}
+}
+#memory{width:min(620px,100%);min-width:0;margin:0 auto;padding:32px;text-align:center}
+#memory h1{margin:12px auto 20px;font-size:29px}
+/* The path of the night: one card per letter on a time line, clue → what it showed. */
+.pathway{margin:1.3rem 0 .4rem;text-align:left}
+.pathway h2{font-size:21px;margin:0 0 6px}
+.pathType{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;margin:0 0 12px;padding:0;font-size:14px;font-weight:700;line-height:1.4;color:var(--teal)}
+.pathType li{padding:2px 9px;border:1px solid #7d9a90;border-radius:999px;background:#f4f0d8}
+.pathType li+li{position:relative;margin-left:24px}
+.pathType li+li::before{content:"→";content:"→"/"";position:absolute;left:-19px;color:#9c3920}
+.pathCards{list-style:none;margin:0;padding:0}
+.pathCard{position:relative;padding:10px 0 12px 30px;border-top:1px dashed #8c653b79;animation:appear .66s ease both;animation-delay:var(--delay)}
+.pathCard::before{content:"";position:absolute;left:8px;top:0;bottom:0;border-left:2px solid #b49a6c}
+.pathCard:first-child::before{top:19px}
+.pathCard:last-child::before{bottom:auto;height:19px}
+.pathCard:only-child::before{display:none}
+.pathCard::after{content:"";position:absolute;left:2px;top:14px;width:14px;height:14px;border-radius:50%;background:#fbf0d2;border:3px solid #9c3920}
+.pathCard h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin:0 0 3px;font-size:16px;line-height:1.35}
+.pathTag{font:italic 700 22px/1.2 var(--serif);color:#9c3920}
+/* Side by side when there is room. On a phone the finding moves under its clue, behind the arrow.
+   Scoped to the card line: .found also marks the KILL cells on the Z408 page and the practice stamps. */
+.clueLine{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;margin:0;line-height:1.65}
+.clueLine .clue{flex:0 1 auto;max-width:100%;padding:1px 6px;border:1px solid #7d9a90;border-radius:3px;background:#fff9e0;color:var(--teal);font-weight:700}
+.clueLine .found{flex:1 1 15em;min-width:0;padding-left:1.4em;text-indent:-1.4em;font-weight:600}
+.clueLine .toFound{display:inline-block;width:1.4em;text-indent:0;color:#9c3920;font-weight:700}
+.cardNote{margin:2px 0 0;font:italic 600 14px/1.55 var(--serif);color:var(--faded)}
+.cardRecord{margin-top:7px;padding-top:6px;border-top:1px dotted #a5866080}
+.cardRecord small{color:#634833}
+.sceneReview{margin:10px 0 5px;border:1px solid #967a5080;border-radius:6px;background:#fff8e3aa;text-align:left;color:var(--teal)}
+.sceneReview summary{padding:10px;min-height:44px;cursor:pointer;font-weight:700;line-height:1.5}
+.sceneReview p{margin:0 10px 8px;font-size:14px;line-height:1.55;color:var(--faded)}
+.sceneReview button{display:flex;width:100%;justify-content:space-between;gap:8px;padding:8px 10px;text-align:left;font-size:14px;border:none;border-top:1px solid #967a5050;border-radius:0;box-shadow:none;background:none}
+.sceneReview button span{overflow-wrap:anywhere}
+.sceneReview button small{flex:none;font:inherit;font-size:13px}
+.sceneReview .missed{color:#8b351c;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.sceneReview button:focus-visible{outline-offset:-3px}
+@media (hover:hover){.sceneReview button:hover{background:#e4dec6;color:#132e31}}
+@media (forced-colors:active){.sceneReview,.sceneReview button{border-color:CanvasText}}
+.cardRecord [data-practice-again]{display:flex;width:fit-content;max-width:100%;margin-top:2px}
+.cardRecord .pathNote span{white-space:nowrap}
+.pathEnd{margin:12px 0 0;padding:8px 12px;border-left:3px solid var(--teal);background:#fff8dd99;font:700 15px/1.75 var(--serif)}
+:is(.clueLine .clue,.clueLine .found,.cardNote){text-wrap:pretty}
+:is(.clueLine .clue,.clueLine .found,.cardNote,.pathEnd):lang(ja){word-break:auto-phrase}
+@media(max-width:400px){
+  .pathCard{padding-left:24px}
+  .pathTag{font-size:19px}
+  .pathType{font-size:13px}
+  .pathType li{padding-inline:7px}
+}
+@media(forced-colors:active){
+  .clueLine .clue,.pathType li{border-color:CanvasText}
+  .pathCard::before{border-color:CanvasText}
+  .pathCard::after{border-color:CanvasText;background:Canvas}
+}
+.endnote{margin-top:12px;font-family:var(--serif);font-weight:bold}
+@keyframes appear{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.traces path.future{stroke-dasharray:3 6;stroke-width:3;opacity:.66}
+#proofStrip{display:flex;align-items:center;justify-content:space-evenly;gap:5px;border-block:1px solid #80512655;padding:6px 0;background:#fff3c985;font:700 16px/1.4 var(--mono);margin-top:12px}
+#proofStrip span{display:grid;place-items:center}
+#proofStrip small{color:var(--faded);font-size:12px}
+#proofStrip b{display:flex}
+#proofStrip mark{animation:imprint .67s ease-out}
+#gridBox.showCipher .decoded .glyph{visibility:visible}
+#gridBox.showCipher .decoded .plain{visibility:hidden}
+#flipPaper[aria-pressed=true]{background:#164745;color:#fff3cb}
+.firstLight{position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 85% 0,#ffedba 2%,#ffd08b6b 36%,transparent 78%);animation:wake 4s ease-in-out both}
+@keyframes wake{0%,100%{opacity:0}42%{opacity:.55}}
+@keyframes stamp{0%,35%{transform:translateX(-50%) rotate(-13deg)}65%{transform:translateX(-47%) rotate(-33deg) scale(1.14)}100%{transform:translate(-15%,-40%) rotate(-60deg);opacity:0}}
+.ignite .wax{animation:stamp .76s ease-out both}
+[data-stage="5"]:not(.opening) .window{background:linear-gradient(#091222,#102539 48%,#39526b)}
+[data-stage="6"]:not(.opening) .window{background:linear-gradient(#060d19,#0f192d 48%,#404a61)}
+body:not(.opening) .moon{width:clamp(24px,3vw,42px);top:31%;right:21%}
+@media(min-width:1400px){main{width:min(1120px,84vw)}.lamp{transform:translateX(-22%)}.quill{transform:translateX(8%)}}
+@media(max-width:1080px){
+  main{width:94vw}
+  .opening .quill,.finale .quill{right:1%}
+  .opening .lamp,.finale .lamp{left:-2%}
+  #deck article{padding:20px}
+  #deck{gap:14px}
+  .letter{padding:7px 13px;gap:10px}
+  .rubber{width:68px;font-size:6.8px}
+  .rubber em{font-size:12px}
+  .eyebrow{font-size:11px}
+  .some span{font-size:13px}
+  .some b{font-size:15px}
+}
+@media(max-width:900px){
+  header{padding:12px 16px}
+  .brand{font-size:16px}
+  .letter{font-size:15px}
+  .packet{width:74vw}
+  .opening .quill{transform:translateX(26%) rotate(3deg)}
+  .opening .lamp{left:-6%}
+  .instrument button,.transport button,.again button{font-size:14px}
+  .again,.transport,.instrument{gap:5px}
+  .transport button{font-size:13px}
+  #helper{padding-right:6px;font-size:13px}
+  #helper img{width:36px;height:36px}
+  .sheetTitle h1{font-size:20px}
+}
+@media(max-width:769px){
+  header{flex-wrap:wrap;padding:9px 12px;gap:4px}
+  .brand{font-size:15px;letter-spacing:.02em;gap:7px}
+  .brand img{width:32px}
+  .controls{gap:5px}
+  .controls button,footer button{font-size:13px;padding-inline:9px}
+  main{width:min(94vw,535px)}
+  .opening main{min-height:calc(100svh - 80px);padding:77px 0 34px}
+  .packet{width:100%}
+  .invitation{padding:10px}
+  .border{padding:41px 14px 21px}
+  .rubber{width:63px;font-size:6px;right:4%;top:1%}
+  .rubber em{font-size:10px}
+  .cipherpeek{right:1%;transform-origin:right top;transform:rotate(3deg)}
+  .underlay{left:1%;transform:rotate(-3deg)}
+  .scene{--sill:145px}
+  .opening .scene{--sill:215px}
+  .opening .lamp{width:126px;left:-14px;top:47px}
+  .opening .quill{right:8%;width:105px;top:60px;transform:rotate(25deg)}
+  .bay{background-size:160% 84%;background-position:20% bottom}
+  .moon{right:19%}
+  #deck{display:flex;flex-direction:column;gap:11px}
+  #deck article{width:100%;padding:14px 16px}
+  #letters{gap:7px;margin:12px 0 18px}
+  .letter{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:4px;padding:4px 2px;font-size:13px;line-height:1.4}
+  .mail{width:36px;height:23px}
+  .mail i{width:13px;height:13px}
+  .mail .icon{width:10px}
+  .letter small{display:inline;font-size:11px}
+  .sheetTitle{padding-bottom:7px}
+  #gridBox{margin:6px 0}
+  .chart{max-height:min(345px,43svh)}
+  [data-stage="4"] .chart{max-height:205px;margin:6px 0}
+  .instrument{padding-top:7px}
+  #graph{margin:8px 0 4px}
+  .bars{height:102px}
+  #reading{margin-top:6px}
+  .pin{right:9px;height:35px;top:-6px;width:12px;border-width:2px}
+  #translated{max-height:6em;font-size:16px}
+  .complete #translated{max-height:none}
+  #premise,#proof,#conclusion{font-size:14px;margin-top:7px;min-height:0}
+  .fine{font-size:12px}
+  .start button{min-width:145px;font-size:15px}
+  #memory{padding:18px}
+  .eyebrow{letter-spacing:.06em}
+}
+@media(max-width:769px){
+  .reading .chart{max-height:clamp(156px,32svh,330px)}
+  .reading .sheetTitle{padding-bottom:4px}
+  .reading #issue{display:none}
+  .reading .manuscript{padding-block:9px!important}
+  .reading .transport{margin:8px 0}
+  .reading #playback{display:flex;flex-direction:column}
+  .reading #translated{order:-1;margin:0 0 8px;padding:1px 0;min-height:2em;max-height:3.7em;font-size:16px}
+  /* The summary setting's counts sit where the running text is (and take its place after letter 91). */
+  .reading #briefTally{order:-1;margin:0 0 8px;padding-block:4px 5px}
+  .reading .briefSwitch{font-size:13px;margin-bottom:3px}
+  .reading #proof{min-height:3.3em}
+  .reading progress{margin:4px 0}
+  .reading .notebook{padding-block:9px!important}
+  #proofStrip{font-size:14px;margin:6px 0}
+  #proofStrip small{font-size:11px;letter-spacing:-.04em}
+  .dawn #letters{margin-top:12px}
+  .dawn #jumpEnd{display:flex;width:max-content;margin:12px auto 12px 8px;position:relative;background:#122731d9;border-color:#ffe6a6;color:#fff5d7;font-size:14px}
+  .dawn .scene{--sill:166px}
+  .dawn .sunrise{background:radial-gradient(circle at 73% 48%,#fffad0 0 4%,#ffd582 5%,transparent 22%),linear-gradient(#374f68,#f5a974 55%,#f9e1ad)}
+  .dawn .bay{background-position:left bottom}
+  .dawn .lamp{top:115px}
+  .dawn .quill{top:92px}
+  .instrument:has(#flipPaper){gap:4px}
+  .instrument:has(#flipPaper) button{font-size:13px;gap:3px;padding-inline:2px}
+}
+@media(max-width:620px){
+  body:not(.opening)>header{flex-direction:column;gap:5px}
+  body:not(.opening) .brand img{width:26px}
+  body:not(.opening) .controls{justify-content:center}
+}
+@media(max-width:520px){
+  header{padding:9px 9px 4px}
+  .opening .controls button{font-size:12px}
+  .controls button{padding:6px 8px;min-width:44px;gap:4px}
+  .controls .icon{width:16px;height:16px}
+  .rubber{display:none}
+  .packet{width:96%}
+  .opening main{padding:84px 0 28px;min-height:calc(100svh - 57px)}
+  .opening .lamp{top:38px;width:118px}
+  .wax{width:59px;top:-42px}
+  .border{padding:32px 10px 16px}
+  .invitation h1{font-size:clamp(36px,10.3vw,52px);margin:12px auto}
+  .eyebrow{font-size:10px}
+  .subtitle{font-size:15px;letter-spacing:.04em}
+  .divider{margin:6px auto}
+  .hook{font-size:14px;text-wrap:balance}
+  .edition{letter-spacing:0}
+  .opening .underlay{transform-origin:left bottom}
+  .start{flex-direction:column;margin:14px auto 12px;gap:10px}
+  .start button{min-width:0;width:100%;min-height:46px}
+  .some{font-size:13px}
+  .some span{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:end}
+  .some b{font-size:14px}
+  .ideogram{height:20px;width:20px;flex:none}
+  .loupe button{width:18%}
+  .transport .icon{width:13px}
+  .bar small{font-size:11px}
+  .reading .pin{display:none}
+  .direction,.observation{font-size:13px}
+  .again button,footer button{font-size:13px}
+  footer{gap:6px}
+  footer button{padding-inline:5px}
+  .scene{--sill:120px}
+  .lamp{width:110px}
+}
+@media(max-width:399px){
+  .controls button{font-size:12px;gap:3px;padding-inline:6px}
+  header .controls .icon{display:none}
+  .controls button{white-space:nowrap}
+  .controls :is(#motion,#sound){gap:4px}
+  html[lang=en] .disclaimer{line-height:1.45}
+  html[lang=en] .hook{line-height:1.55}
+  html[lang=en] .subtitle{letter-spacing:.02em}
+  :lang(en) .controls button{padding-inline:4px}
+  .reading #proofStrip{padding:2px 0}
+  .reading #proof{min-height:0}
+  .controls{gap:4px}
+  #letters{gap:6px}
+  .letter{font-size:12px}
+  .letter small{display:block;text-align:center}
+  .some span{max-width:130px;line-height:1.35}
+  .instrument button,.again button{font-size:13px;padding-inline:4px}
+  .transport button{padding-inline:3px;gap:2px;font-size:12px}
+  .sheetTitle h1{font-size:19px}
+  .sheetTitle{gap:3px}
+  #helper{padding:2px 6px;gap:4px}
+  #helper img{width:32px;height:32px}
+  .legend,.legend span{font-size:12px}
+  :lang(en) #helper{font-size:12px}
+  .moves,.loupe{gap:2px}
+  #deck article{padding-inline:12px}
+  #boxBody{padding:12px}
+  .fine{letter-spacing:.04em}
+  .eyebrow{font-size:9px}
+  .hook{font-size:14px}
+  .opening main{padding-top:60px}
+  .instrument:has(#flipPaper) .icon{display:none}
+}
+@media(max-height:690px) and (min-width:770px){
+  .opening main{padding:36px 0 14px}
+  .border{padding-block:36px 18px}
+  .invitation h1{font-size:50px}
+  .start{margin-block:14px 10px}
+  #letters{margin:0 auto 15px}
+  #deck article{padding:14px 20px}
+  header{padding-block:7px}
+}
+.calm *,.calm *:before,.calm *:after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(forced-colors:active){
+  .scene{display:none}
+  .bar i{background:ButtonText}
+  .bar[aria-pressed=true] i{background:Highlight}
+  .traces path,.cell .ink-ring{stroke:Highlight}
+  .traces :is(.shift,.fixMark) rect{stroke:Highlight}
+  .traces .shift path.head{fill:Highlight}
+  .traces .split path.head{fill:Highlight}
+  .traces .pairTags text{fill:Highlight}
+  .cell:not(.sampled,.point,.selected,.evidence,.active) .ink-ring{stroke:none}
+  .cell .plain{fill:CanvasText}
+  .letter[aria-current]{outline-color:Highlight}
+  #range{appearance:auto}
+  .mail{display:none}
+}
+/* Notes and press clippings use the same stock as the exercise sheets. */
+#prompt,.tagNote{font-size:15px;padding:8px 10px;background:#fff4cbab;border-left:3px solid #9e4222;margin-top:9px}
+#lesson h2{margin-top:9px}
+#lesson p{margin:15px 0}
+#teach,#commit,#begin{width:100%}
+#bypass{margin:6px auto 0;display:flex}
+.pairCard,.slips{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;text-align:center;margin:11px 0 5px}
+.pairCard>div,.slip{background:#fef2d3;border:1px solid #a07449;padding:6px 2px;font-size:15px;min-width:0}
+.pairCard span,.slip code{display:block;font:bold 20px var(--mono);letter-spacing:2px}
+.pairCard small,.slip small{font-size:13px}
+.pairCard span{padding:8px 0}
+.pairCard mark{background:#ffdc7d;border-bottom:2px solid var(--claret)}
+.slip{display:block}
+.slip code{letter-spacing:0;font-size:16px}
+.slip[aria-pressed=true],.catalog [aria-pressed=true],.parts [aria-pressed=true]{background:#184744;color:#fff7df}
+#scenes,.actions,.catalog,.parts{display:flex;gap:6px;align-items:center;justify-content:center;margin:7px 0}
+.actions{flex-wrap:wrap;font-size:14px}
+#scenes button,#scenes select{font:600 14px system-ui,sans-serif;padding:6px;min-height:44px;min-width:0}
+/* contain:paint: WebKit counts the chosen item's name past the box as overflow of the page (a long English name at 320,
+   V3-2); the box keeps its own outline and focus ring. */
+#scenes select{flex:1;background:#fff3d0;border:1px solid #967a50;border-radius:4px;color:#263b38;contain:paint}
+#scenes button{flex:0 0 auto}
+#graph.masked .bar i{height:50%;animation:none}
+#graph.masked .bar[aria-pressed=true]:before{bottom:calc(50% + 3px)}
+#graph.masked .bar[aria-pressed=true] i{height:var(--h)}
+#graph.masked .bar[aria-pressed=true]:before{bottom:calc(var(--h) + 3px)}
+.translation,.trials{margin:7px 0 10px;border-block:1px dashed #97714391}
+.translation summary,.trials summary{font-weight:bold;color:#084e4b;font-size:15px;line-height:1.55;cursor:pointer;padding-block:11px;min-height:46px}
+.translation>div{border-left:3px solid #876130;background:#fff6dbb3;padding:9px 12px}
+.translation p+p,.translation small+p{margin-top:8px}
+.trials button{display:flex;width:100%;justify-content:space-between;font:600 14px var(--mono);margin-bottom:6px;gap:4px;padding:4px}
+.pathNote{color:var(--teal);font-size:14px;margin-top:4px}
+.outbound{gap:0 20px;padding:0 10px 14px;margin:10px auto 0;font-size:14px}
+.outbound a{color:#ffedcc;text-underline-offset:4px;background:#160f0d9e;border-radius:4px;padding:10px 8px;min-height:44px}
+.casefile article,.cutting{padding:12px 0;border-top:1px dashed #947453}
+.casefile h3 b{display:inline-block;background:#175351;color:#fff4d2;padding:1px 8px;margin-right:4px;font-family:var(--mono)}
+#boxBody article h3{margin:3px 0 6px}
+#boxBody article p{margin:6px 0}
+#boxBody .sources{font-size:14px}
+.catalog{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 16px}
+.catalog button,.parts button{padding-inline:3px;font-size:15px}
+.parts button{flex:1}
+#scan:not(.large)[data-sheet=sketch] img{max-width:min(100%,200px)}
+#scan.large img{width:750px}
+.reading .transport{margin:6px 0}
+@media(max-width:769px){
+  #prompt{font-size:14px}
+  .reading .chart{max-height:clamp(200px,37svh,360px)}
+  #scenes{margin:2px 0 8px}
+  #boxBody{padding:14px}
+  #boxTitle{font-size:18px}
+  #memory{padding:15px 12px}
+  .outbound a{font-size:13px}
+  #lesson p{margin:10px 0}
+}
+@media(max-width:400px){
+  .trials button{font-size:13px}
+  .pairCard small,.slip small{font-size:12px}
+  .slip code{font-size:15px}
+  .pairCard span{font-size:17px}
+  #scenes select,#scenes button{font-size:13px}
+  .pairCard>div{font-size:13px}
+}
+#box[open]:has(#begin){display:flex;flex-direction:column}
+#box:has(#begin) #boxBody{overflow:auto;overscroll-behavior:contain}
+#box:has(#begin) .dialog-title,#begin{flex-shrink:0}
+#box #begin{width:calc(100% - 24px);margin:8px 12px 12px}
+.endings{font-size:13px;background:#fff9edb0;padding:5px 8px;margin-block:7px}
+.endings div{font:700 14px/1.48 var(--mono);margin:3px 0 5px}
+.traces .shift rect,.traces .shift path{fill:none;stroke:#006360;stroke-width:3;opacity:1}
+.traces .shift path{stroke-dasharray:5 3}
+.traces .shift path.head{fill:#006360;stroke-width:1.5;stroke-dasharray:none}
+/* What the player is trying at an exception, or a trial border for the section height (table.js fixMarks). */
+.traces .fixMark :is(rect,path){fill:none;stroke:#006360;stroke-width:2.5;stroke-dasharray:5 3;opacity:.92}
+.traces .fixMark path.fixCut{stroke-width:3.5;stroke-dasharray:9 4}
+@media (hover:hover){#deck:has(#lesson:not([hidden])) .cell:hover:not(.sampled) .ink-ring{stroke:none;fill:none}}
+
+.tutorial .sheetTitle{min-height:58px}
+.tutorial #prompt{min-height:4.3em}
+@media(max-width:769px){
+  .tutorial .sheetTitle{min-height:53px}
+  .tutorial #prompt{min-height:4.5em}
+}
+@media(max-width:375px){.tutorial #prompt{min-height:6em}}
+
+@media(min-width:770px) and (max-height:900px) {
+  [data-stage="6"] #gridBox{margin:9px auto}
+  [data-stage="6"] .chart{max-height:clamp(315px,calc(100svh - 424px),465px)}
+  [data-stage="6"] #deck article{padding-block:18px}
+  .instrument{padding-top:8px}
+}
+.facsimile{position:relative;margin:auto;width:min(100%,360px)}
+#scan.large .facsimile{width:750px}
+#scan.large .facsimile img{width:100%}
+.facsimile.positioned:after{content:"";position:absolute;top:27.9%;left:64.4%;transform:translate(-50%,-50%);width:5%;aspect-ratio:.76;border:3px solid #a0301b;box-shadow:0 0 0 2px #fff2be;border-radius:50%;pointer-events:none}
+#locate[aria-pressed=true]{background:#175351;color:#fff2da}
+#locate{margin-block:4px}
+/* A paired desk control, separate from the per-letter replay controls. */
+#historyNav{display:flex;gap:4px}
+#historyNav button{display:flex;gap:6px;min-width:44px;padding:6px 11px;font-size:14px;color:#ffebbe;background:#121f2be6;border:1px solid #dcb87688;box-shadow:none}
+@media (hover:hover){#historyNav button:hover:not(:disabled){background:#30474b}}
+#historyNav button:disabled{color:#cebfaa;background:#10182199;border-color:#cfbd9338;opacity:.65}
+#pageBack svg{transform:scaleX(-1)}
+@media(min-width:770px) and (max-width:1099px){
+  #historyNav span{display:none}
+  body:not(.opening)>header{gap:8px;padding-inline:10px}
+  #historyNav button,.controls button{padding-inline:7px}
+  .controls{gap:4px}
+}
+@media(max-width:769px){
+  body:not(.opening)>header{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;max-width:550px;padding-inline:9px;gap:4px}
+  body:not(.opening) .brand{grid-row:1;grid-column:2;justify-content:center;white-space:normal;text-align:center}
+  body:not(.opening) .controls{grid-row:2;grid-column:1/-1;justify-content:center}
+  #historyNav{display:contents}
+  #historyNav button{grid-row:1;padding:4px}
+  #pageBack{grid-column:1}#pageForward{grid-column:3}
+  #historyNav span{display:none}
+}
+@media(max-width:375px){body:not(.opening) .brand img{display:none}body:not(.opening) .brand{font-size:14px;letter-spacing:0}}
+#eraseRecord{background:#832f20;color:#fff8df}
+#resetPanel{padding:12px;border:1px solid #a35b40;border-radius:6px}
+#resetPanel .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+
+.bridge{display:none}
+#reselect{display:flex;margin:0 auto;font-size:14px}
+@media(max-width:769px){
+  #deck:not(.tutorial):has(#experiment:not([hidden])) .bridge{display:inline-flex;white-space:nowrap;padding-inline:4px}
+  .graphTitle{display:flex;align-items:center;justify-content:space-between;gap:3px;padding-right:6px}
+  .graphTitle #question{padding-right:0}
+  #toPaper{font-size:13px}
+  .instrument:has(.bridge) button{padding-inline:4px;gap:4px}
+}
+@media(max-width:399px){.instrument:has(.bridge) .icon{display:none}}
+@media(min-width:770px) and (max-width:860px){
+  body:not(.opening)>header .controls .icon{display:none}
+  body:not(.opening)>header .brand{font-size:15px;gap:6px}
+}
+.briefOption{display:flex;align-items:center;min-height:44px;gap:8px;line-height:1.45;font-size:14px;cursor:pointer}
+.briefOption input{height:18px;width:18px;margin:0;accent-color:#17514e;flex-shrink:0}
+#showLetter{display:flex;font-size:14px}
+@media(max-width:399px){.graphTitle h2{font-size:18px}}
+.pairExample{display:flex;flex-wrap:wrap;justify-content:space-evenly;gap:6px;margin:6px 0;font:700 14px var(--mono)}
+.pairExample span{white-space:nowrap}
+.pairExample mark{display:inline-block;background:#ffdc89;outline:1px solid #ab542e;border-radius:3px}
+/* Keep the first pair separate from the repeats without relying on color. */
+.pairRun{display:flex;gap:5px;margin:5px 0;font-size:14px}
+.pairRun>div{flex:1;min-width:0;text-align:center;color:#144e4b;background:#fff4cf;border:1px solid #aa8d5d;border-radius:4px;padding:3px 0}
+.pairRun>div:first-child{background:#f0e6cd;border-style:dashed;color:#534333}
+.pairRun b{font:700 18px var(--mono);display:flex;align-items:center;justify-content:center;min-height:22px;letter-spacing:.04em}
+.pairRun small{display:block;font:600 13px/18px system-ui,sans-serif}
+#premise:lang(en) .pairSum{min-height:3.24em;text-wrap:balance}
+.pairRun s,.pairRun i{font:normal 15px var(--mono);color:#796853;margin-inline:2px}
+.pairRun s{text-decoration:line-through 1.5px #8d3b1e}
+.pairSum strong,.legend b{color:#893114}
+#breakdown{font-size:14px;padding-inline:1px}
+#reading:has(#breakdown) .some{padding:0}
+.repeatTable{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
+.repeatTable caption{font-weight:bold;padding-bottom:5px}
+.repeatTable td,.repeatTable th{padding:4px;border-bottom:1px solid #b5a181}
+.repeatTable thead,.repeatTable tfoot{background:#e9d8b5}
+.repeatTable tbody th{font:700 17px var(--mono)}
+.repeatTable td b{color:#8e310f}
+[data-stage="4"] #graph{margin-top:8px}
+.legend{flex-wrap:wrap;gap:2px 5px}
+.legend .ideogram{width:1.2em;height:1.2em}
+[data-stage="4"] .legend span{font-size:inherit}
+@media(max-width:900px){
+  .pairRun{gap:3px}
+  .pairRun b{font-size:16px;letter-spacing:0}
+  .pairRun i{font-size:12px;margin-inline:0}
+}
+@media(max-width:399px){
+  .pairRun:has(>div:nth-child(6)) b{font-size:14px}
+  .pairRun:has(>div:nth-child(6)) small{font-size:12px}
+  #breakdown{font-size:13px}
+}
+/* A mark belongs to one discovery, until the player finds the other. */
+#deck.tutorial:not(.seeking) .cell{cursor:default}
+@media (hover:hover){#deck.seeking .cell:not(.sampled):hover .ink-ring{stroke:var(--teal);stroke-dasharray:2 3;stroke-width:1.1}}
+.tutorial .sampled .ink-ring{animation:inkIn .35s ease-out}
+.tutorial .sample{animation:draw .45s ease both;stroke-dasharray:64}
+@keyframes inkIn{from{stroke-dasharray:1 80}to{stroke-dasharray:80 0}}
+/* The enclosure precedes the paper in practice letters 04 and 05. */
+#senderMemo~*{display:none!important}
+.seaSlip{position:relative;margin:19px 0 22px;padding:17px 19px 20px;border:1px solid #ae956a91;
+  background:repeating-linear-gradient(transparent 0 30px,#658b8f35 30px 31px),linear-gradient(#fff8daca,#fff8daca),url(art/grain.svg),#fff7db;
+  box-shadow:0 2px 3px #48261324,0 6px 12px #48261316;transform:rotate(-.9deg);color:#193744}
+.seaSlip h2{padding-right:25%;font:700 clamp(18px,1.8vw,22px)/31px var(--serif);margin:0 0 19px;color:#914028}
+.seaSlip p{font:600 clamp(16px,1.5vw,19px)/31px var(--serif)}
+.seaSlip strong{background:linear-gradient(transparent 62%,#edcc76aa 62%)}
+.seaPostmark{position:absolute;right:12px;top:6px;width:clamp(68px,23%,104px);color:#1f686a;transform:rotate(9deg);opacity:.78}
+[data-stage="5"] .seaPostmark{color:#954017}
+[data-stage="5"] .methodPair{column-gap:26px}
+[data-stage="5"] .methodExample+.methodExample::before{content:'→';position:absolute;left:-26px;top:50%;width:24px;color:var(--teal);font:700 20px/1 var(--serif)}
+.memoGuide{font-size:16px;line-height:1.6;padding:12px 15px;background:#fff2ce;border-left:3px solid #9e4222}
+html[lang="ja"] .memoGuide strong{white-space:nowrap}
+.memoGuide b{display:block;font-size:14px;margin-bottom:3px;color:#783920}
+.memoGuide.withGuide{padding:10px;grid-template-columns:minmax(0,1fr) min(32%,126px)}
+.methodPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:26px 0 12px}
+.methodExample{position:relative;text-align:center;padding:16px 7px 9px;background:#fcf0d4b8;border:1px solid #b79d72;border-radius:4px;color:#5c422d;font-size:14px}
+.methodExample h3{font:700 19px/1.5 var(--serif);color:#23373b}
+.methodExample.thisLetter{background:#e2eee0bd;box-shadow:inset 0 0 0 1px var(--teal);border-color:var(--teal)}
+.thisTag{position:absolute;top:0;left:50%;transform:translate(-50%,-55%);background:var(--teal);border-radius:2px;color:#fff5db;font-weight:bold;font-size:13px;padding:2px 10px;white-space:nowrap}
+.tileDiagram{max-width:148px;margin:12px auto 2px;--mark1:#16565a;--mark2:#97452b;--mark3:#5e4779}
+.memoTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center}
+.memoTiles span{display:grid;place-items:center;width:86%;aspect-ratio:1;font:700 clamp(19px,2vw,26px)/1 var(--mono);border-radius:3px;background:#fff9e9;border:1px solid currentColor;border-bottom-width:3px;box-shadow:0 1px 2px #61390325}
+.memoTiles :is([data-tile="S"],[data-tile="○"]),.tileDiagram g:first-child{color:var(--mark1)}
+.memoTiles :is([data-tile="E"],[data-tile="△"]),.tileDiagram g:nth-child(2){color:var(--mark2)}
+.memoTiles :is([data-tile="A"],[data-tile="□"]),.tileDiagram g:last-child{color:var(--mark3)}
+.tileDiagram svg{display:block;width:100%;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:2.4}
+.memoTiles svg{width:55%;height:auto}
+.tileDiagram .halo{stroke:#f5edd7;stroke-width:7}
+.tileDiagram .head{fill:currentColor;stroke-width:1.6}
+#lesson .noteTask{font-size:15px;margin-bottom:14px}
+@media(max-width:769px){
+  .seaSlip{padding:10px 12px 12px;margin:12px 0 14px}
+  .seaSlip h2{margin-bottom:11px}
+  .seaSlip p{font-size:16px;line-height:1.65}
+  .seaPostmark{width:70px;right:6px;top:3px}
+  .memoGuide{font-size:15px}
+  .methodExample{padding:13px 2px 6px}
+  .methodPair{gap:7px;margin:21px 0 8px}
+  .tileDiagram{margin-top:7px;max-width:124px}
+}
+@media(max-width:480px){
+  .methodExample{font-size:13px}
+  [data-stage="5"] .methodPair{column-gap:18px}
+  [data-stage="5"] .methodExample+.methodExample::before{left:-19px;width:17px;font-size:16px}
+  .methodExample h3{font-size:16px}
+  html[lang=en] .methodExample h3{font-size:14px}
+  html[lang=en] .methodExample>div:first-of-type{min-height:3.2em;padding-inline:5px}
+  .memoGuide.withGuide{padding:6px;grid-template-columns:minmax(0,1fr) 27%}
+  .memoTiles span{font-size:18px}
+}
+#lesson h2{color:#17373b;margin:6px 0}
+#lesson .fine{color:var(--claret);font-weight:bold}
+#letterUp{display:none}
+@media(max-width:769px){
+  #lesson p.findCall{display:flex;flex-wrap:wrap;gap:0 8px;align-items:center;justify-content:center;padding:0}
+  #letterUp{display:inline-flex;min-height:44px;align-items:center;padding:4px}
+}
+#lesson .findCall{text-align:center;padding:8px 0;font-weight:bold;color:var(--teal);border-block:1px dashed #96764b85;margin:12px 0 0}
+#lesson .missing{display:grid;place-content:center;gap:4px;border:1px dashed #946432;background:#ebe0c48a;color:var(--faded)}
+#lesson .found{background:#ffedb5;border-color:#a57539;color:var(--teal);animation:bleed .3s ease}
+.stamps .found span{font-size:23px;letter-spacing:.18em}
+.eeCard{background:repeating-linear-gradient(transparent 0 23px,#ac865320 23px 24px),#fff3d5;border:1px solid #a07449;border-radius:4px;text-align:center;padding:5px 4px 7px;margin-top:12px}
+.eeCard>strong{font-size:14px;color:var(--faded)}
+#eePad{width:min(100%,240px);aspect-ratio:240/112;margin:auto;position:relative;display:grid;grid-template-columns:repeat(3,1fr);place-items:center;user-select:none;-webkit-user-select:none}
+#eePad svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-width:4.5;stroke-linecap:round}
+#eePad path{stroke:var(--claret);visibility:hidden}
+#eePad path+path{stroke:var(--teal)}
+#eePad path.drawn{visibility:visible}
+#eePad path.pencil{visibility:visible;stroke-dasharray:.05 .08;opacity:.65}
+#eePad .inkForward,#eePad .inkBack{stroke-dasharray:1;animation:drawEE .28s ease-out both}
+#eePad .inkBack{--from:-1}
+@keyframes drawEE{from{stroke-dashoffset:var(--from,1)}to{stroke-dashoffset:0}}
+#eePad button{width:66%;min-width:44px;height:46%;padding:0;position:relative;touch-action:none;font:700 31px/1 var(--serif);color:#17373b;border:1px solid #a07449;background-color:#fffbee}
+#eePad button[aria-pressed=true]{background:#ffe094;border:2px solid #923821;box-shadow:inset 0 0 0 3px #fff4ce;color:#822b1d}
+#eePad button:disabled{opacity:1}
+#eePad button:disabled:nth-of-type(2){background:#ffdf87;border-color:#875021}
+#deck #gridBox .eePlace{cursor:pointer;touch-action:none;user-select:none}
+#gridBox .traces path.eeRight{stroke:var(--teal)}
+#deck #gridBox .eePlace.eeStart .ink-ring{fill:#ffdf87;stroke:#8e3118;stroke-width:2}
+@media (hover:hover){#deck #gridBox .eePlace:hover .ink-ring{fill:#ffdf87;stroke:#8e3118;stroke-width:2}}
+#lesson p#eeNote{min-height:3.2em;color:#154441;font-weight:600}
+#lesson .eeGuide{margin-top:12px}
+#lesson .eeGuide.withGuide{grid-template-columns:minmax(0,1fr) min(25%,90px);padding:6px}
+#lesson .eeTotal{font-size:15px}
+@media(forced-colors:active){#eePad path{stroke:CanvasText}#eePad button[aria-pressed=true]{border:4px double Highlight}}
+.tally{background:#fff6dc94;border-block:1px solid #aa8758;line-height:1.4;font-size:15px;font-variant-numeric:tabular-nums;container-type:inline-size}
+.tallyGroup,.tallyTotal{padding:8px 10px}
+.tallyGroup+.tallyGroup{border-top:1px dashed #a6885e}
+.tallyHead,.tallyTotal{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;justify-content:space-between}
+.tallyHead b,.tallyTotal{color:var(--teal);font-weight:bold}
+.tallyHead strong{font-size:17px}
+.tallyMarks{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.tallyMarks span{display:grid;justify-items:center;flex:0 0 calc((100% - 45px)/10);background:#edd7a784;padding:3px 0;font:700 17px/1.15 var(--mono)}
+.tallyMarks small{font-size:14px;color:var(--claret)}
+.tallyTotal{background:#ead5a883;border-top:1px solid #aa8758}
+.tallyTotal b{color:var(--ink);font-size:17px}
+.tallyTotal strong{color:var(--claret);font-size:21px}
+@container(max-width:370px){
+  .tallyMarks span{flex-basis:calc((100% - 20px)/5)}
+  .tallyGroup,.tallyTotal{padding:6px 8px}
+  .tallyHead,.tallyTotal{font-size:14px}
+}
+.casefile summary{color:var(--teal);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.twoBars{display:grid;gap:7px;font-size:14px;padding:10px 6px;margin:14px 0 0;background-color:#fff6daa3;background-image:linear-gradient(90deg,#806f5124 1px,transparent 1px);background-size:14px 100%;border:1px solid #806f5154}
+.twoBars>button{
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr) 3.5em;gap:0;align-items:center;
+  padding:0 0 0 1.85rem;min-height:46px;text-align:center;cursor:pointer;
+  background:#fffae6aa;border:1px solid var(--control-border);border-radius:4px;box-shadow:none;
+  transition:background-color .15s,border-color .15s
+}
+.twoBars>button.previewing::before{
+  content:"";position:absolute;pointer-events:none;left:.54rem;top:calc(50% - 6px);
+  border-block:6px solid transparent;border-left:9px solid var(--teal)
+}
+.twoBars>button.previewing:not(:focus){background:var(--control-hover);outline:2px dashed var(--control-border);outline-offset:-2px}
+.twoBars>button:focus,.twoBars>button:focus:hover{
+  border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);background-color:#fff5cf
+}
+.twoBars>button:focus strong{color:var(--teal)}
+.twoBars>button:focus-visible{outline:3px solid var(--control-focus);outline-offset:1px}
+.twoBars>button:active:not(:disabled){translate:0;background-color:var(--control-hover)}
+.twoBars>button strong{font-variant-numeric:tabular-nums}
+/* The pairs of a bar (lessonBars) break only at the spaces between pairs. */
+.twoBars>button code{min-width:0}
+.barRow{display:none}
+#lesson .barGuide{font-size:14px;color:var(--teal);line-height:1.5}
+.pairNote{margin-bottom:8px}
+.pairNote summary{display:flex;align-items:center;min-height:44px;font-size:14px;color:var(--teal);font-weight:700;cursor:pointer}
+.pairNote summary::before{content:'▸';margin-right:6px}
+.pairNote[open] summary::before{content:'▾'}
+@media(max-width:769px){
+  .barRow{display:flex;gap:1px;justify-content:center;font:700 16px/1 var(--mono)}
+  .barRow span{flex:1 1 0;max-width:28px;aspect-ratio:1;display:grid;place-items:center;min-width:0}
+  .barRow .lit{border-radius:50%;background:#ffde88;outline:1px solid var(--teal);outline-offset:-1px}
+}
+html[lang=en] .twoBars>button{grid-template-columns:minmax(0,1fr) 6em}
+/* The bar's own box only: the spoken copy of its pairs (.sr) is a span inside it. The pairs keep clear of the bar's
+   end ticks (6 px at the top and bottom), also on two lines. */
+.twoBars button>span{display:grid;position:relative;isolation:isolate;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;min-height:36px;padding-block:6px}
+.twoBars i{width:var(--fill);position:absolute;z-index:-1;background-color:#c4dcd1c9;inset-block:0;transform-origin:left;animation:sweep .45s ease-out both}
+/* The two end ticks leave the middle of the bar clear for text. */
+.twoBars i{
+  --end-tick:linear-gradient(#115d55,#115d55);
+  background-image:var(--end-tick),var(--end-tick);
+  background-repeat:no-repeat;background-position:right top,right bottom;background-size:3px 6px
+}
+.twoBars button+button i{background-color:#f1d3a4de;--end-tick:linear-gradient(var(--claret),var(--claret))}
+@keyframes sweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.twoBars code{letter-spacing:.07em;font:bold 16px var(--mono);color:#193639}
+#lessonDetail{font-size:14px}
+.paths{max-width:350px;margin:6px auto 12px;text-align:center}
+.paths svg{display:block;width:100%;overflow:visible;fill:none;stroke:var(--claret);stroke-width:2.5;stroke-linecap:round}
+.paths path{animation:connect .55s ease-out calc(.48s * var(--n)) both}
+@keyframes connect{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+.tiles,.hops{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+.tiles>div,.hops>div{border:1px solid #ba965e;background:#fff2cc;border-radius:4px;font:700 23px var(--mono);padding:5px 0}
+.paths small{display:block;font:600 13px/1.4 var(--mono)}
+.tiles small{color:var(--faded)}
+.hops{margin-top:9px}
+.hops>div{animation:appearPair .38s ease calc(.48s * var(--n) + .25s) both;color:var(--claret);font-size:18px;border:0;background:transparent}
+@keyframes appearPair{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.paths .rest{display:none}
+.paths polyline{stroke-linejoin:round}
+.scan .tiles .chosen{background:#ffe493;border-color:var(--claret);color:#72251b;box-shadow:inset 0 -3px var(--claret)}
+.scan .hops button{display:grid;justify-items:center;align-content:center;font:bold 17px var(--mono);min-height:50px;padding:2px 2px 6px;border-radius:4px}
+.scan .hops [aria-pressed=true]{color:#fff;border-color:#692617;background:#962f1c}
+.chain svg{stroke:var(--teal)}
+@media (forced-colors:none){
+  #deck.tutorial:has(#lesson:not([hidden]) .paths.chain) :is(.sample,.sampled .ink-ring){stroke:var(--teal)}
+}
+.chain .tiles>div:nth-child(odd){background:#ffe493;border-color:#825f3c}
+.chain .hops>div{background:#d3e2d5;color:#104948;--n:1}
+.signalRow{display:flex;justify-content:center;gap:3px;margin:3px auto 7px;max-width:335px}
+.signalRow>div{flex:1;text-align:center;padding:3px 0;background:#fff4d9;border:1px solid #b28e58;border-radius:3px}
+.signalRow b{display:block;font:bold 19px var(--mono);color:var(--teal);margin-top:2px;border-top:1px dashed #b28e58;padding-top:3px;animation:bleed .38s ease}
+.signalRow .ideogram{display:block;margin:auto;width:21px;height:21px}
+/* "…" after part of a reading (table.js ellipsis). In a row of tiles, at the level of the letters, outside the tiles. */
+.more{font-style:normal}
+.signalRow>.more{flex:none;align-self:flex-end;padding:0 1px 5px;font:bold 17px/1 var(--mono);color:var(--teal)}
+#decodePair{width:100%;margin-top:8px}
+#decodePair,#commit{scroll-margin-bottom:14px}
+#lesson .scanNote b{white-space:nowrap}
+#scraps{border-block:1px dashed #a68760;padding:7px 0;margin:6px 0;scroll-margin-top:10px;font-size:14px}
+#scraps .slip{padding:6px 3px}
+#scraps .slips{margin:5px 0}
+#scrapPath{color:#57432b;min-height:1.7em;text-align:center}
+.retrying :is(#graph,.dial,#reading,#ledger,#ledger+.actions){display:none}
+#retryTask{font-weight:700;color:var(--teal);padding:8px 0}
+#scraps .slip small{display:block;margin:3px auto;font-weight:600}
+#scraps .slip span{border-top:1px dashed currentColor;display:block;min-height:5.3em;margin-top:7px}
+#scraps .slip.unfolded[aria-pressed=false]{background:#deebd9;border-color:#30685e}
+#scraps .slip:focus-visible{outline-offset:1px}
+#scraps .slip code{font-size:clamp(14px,4vw,17px)}
+#manual{display:flex;margin:3px auto;font-size:14px}
+.retrying #response .observation:empty{display:none}
+#reading .twoSigns{text-align:center;font-size:13px;color:#194948}
+.twoSigns .ideogram{width:18px;height:18px}
+.letterKeys button{flex:1;min-width:0;display:grid;justify-items:center;align-content:center;gap:0;padding:3px 0;min-height:56px;border-radius:3px}
+.letterKeys button.opened{background:#d3e6cf;color:#133d36;border-color:var(--teal)}
+.letterKeys button b{width:100%;font-size:16px}
+@media(max-width:769px){
+  .retrying .slips{gap:5px}
+  #scrapPath{font-size:13px}
+  #reading .twoSigns{font-size:12px}
+}
+.scanNote b{color:var(--teal)}
+.scanNote .countRoute{color:var(--claret)}
+.scanNote{text-align:center;color:#344a46;line-height:1.55;font-size:15px}
+.extraClues{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;font-size:14px}
+.extraClues #compare{width:auto}
+#response .slips{margin:4px 0 9px}
+#response .observation{padding:7px 0 2px}
+#wordNote{margin-bottom:6px}
+#reading{margin:5px 0}
+#reading .some{min-height:35px}
+#lesson{scroll-margin-top:10px}
+#deck:has(#experiment:not([hidden])) .notebook{padding-block:16px}
+@media(min-width:770px) and (max-height:860px){
+  #deck:has(#experiment:not([hidden])) .notebook{padding-block:11px}
+  #graph,[data-stage="4"] #graph{margin:5px 0 4px;padding-block:6px 24px}
+  .bars{height:clamp(75px,calc(100svh - 680px),101px)}
+  #premise{margin-top:4px;font-size:14px}
+  #question{font-size:22px}
+  .pairRun{margin:3px 0}
+  #reading{padding-top:1px;margin:3px 0}
+  #response .slips{margin-top:0}
+  .slip{padding-block:4px}
+  #reading .numbers strong{font-size:22px}
+}
+@media(max-width:769px){
+  #experiment{scroll-margin-top:4px}
+  #lesson p{margin-block:8px}
+  .twoBars{font-size:13px;padding:6px 4px}
+  .twoBars code{font-size:14px}
+  html[lang=en] .twoBars>button{grid-template-columns:minmax(0,1fr) 5.5em}
+  .hops small{font-size:12px}
+  #reading .some{font-size:13px}
+  .bars{height:clamp(75px,13svh,105px)}
+  #graph{margin-top:5px;padding-bottom:23px}
+  #response .slips{margin-top:0}
+  #premise .pairSum{font-size:14px}
+  #lesson .paths{max-width:285px}
+  #lesson .pairCard{margin-top:6px}
+  #lesson .spread span{font-size:23px}
+}
+.turnOptions{display:flex;gap:8px;margin-top:8px}
+.turnOptions button{flex:1;padding-inline:4px;font-size:15px}
+.turnOptions [aria-pressed=true]{background:#184744;color:#fff7df}
+#scraps .slip.unfolded:not([aria-pressed=true]) span small:last-child{font-weight:700;color:#144c43}
+@media(max-width:475px){
+  .again{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+  .again #replay{grid-column:1/-1}
+}
+@media(min-width:770px) and (max-height:860px){
+  #lesson:has(.paths) p{margin-block:6px}
+  #lesson .paths{margin:4px auto 6px;max-width:310px}
+  #lesson:has(.paths) .twoBars{padding-block:6px;margin-top:7px;gap:4px}
+  #lesson:has(.paths) .twoBars button>span{min-height:31px}
+}
+
+/* Pressed, pointed at and focused are independent states. */
+:is(.slips,.turnOptions,.hops,.catalog,.parts,.highBars,.postSwitch,.pathSteps,#traceTypes,#fold,#peaks) button[aria-pressed]{
+  position:relative;min-height:44px;transition:background-color .14s,color .14s
+}
+:is(.slips,.turnOptions,.hops,.catalog,.parts,.highBars,.postSwitch,.pathSteps,#traceTypes,#fold,#peaks) button[aria-pressed=true]::after{
+  content:"";position:absolute;bottom:2px;left:32%;width:36%;height:3px;
+  border-radius:3px;background:currentColor;pointer-events:none
+}
+@media(hover:hover){
+  :is(.slips,.turnOptions,.hops,.catalog,.parts,.highBars,.postSwitch,.pathSteps,#traceTypes,#fold,#peaks) button[aria-pressed=false]:enabled:hover:not(:focus-visible){
+    outline:2px dashed var(--control-border);outline-offset:-2px
+  }
+}
+:is(.slips,.turnOptions,.hops,.catalog,.parts,.highBars,.postSwitch,.pathSteps,#traceTypes,#fold,#peaks) button[aria-pressed]:focus-visible,
+:is(#range,.postChart input[type=range]):focus-visible{
+  outline:3px solid var(--control-focus);outline-offset:1px;box-shadow:0 0 0 2px var(--control-cream);z-index:2
+}
+@media(max-width:399px){
+  .twoBars button>span{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr)}
+  .twoBars>button code{font-size:.875rem;letter-spacing:0}
+}
+@media(forced-colors:active){
+  .twoBars>button.previewing::before{border-left-color:ButtonText;forced-color-adjust:none}
+  .bars .bar[aria-pressed=true]::after{background:Highlight;color:HighlightText;forced-color-adjust:none}
+  .twoBars>button.previewing:not(:focus){outline-color:ButtonText}
+  .twoBars button>span i{background:Canvas;border:1px solid ButtonText;border-right-width:3px}
+  .twoBars button>span :is(code,b){background:Canvas;justify-self:center}
+  .bars .bar[aria-pressed=true] i{background:Highlight;outline:2px solid Highlight;forced-color-adjust:none}
+  .bars .bar[aria-pressed=true]:before{border-top-color:Highlight;forced-color-adjust:none}
+  :is(.slips,.turnOptions,.hops,.catalog,.parts,.highBars,.postSwitch,.pathSteps,#traceTypes,#fold,#peaks) button[aria-pressed=true]::after{background:Highlight;forced-color-adjust:none}
+  .twoBars>button:focus-visible,.bars button.bar:focus-visible{outline-color:Highlight}
+}
+
+/* Keep an archive entry readable even in the narrowest dialog. */
+/* WebKit also applies dialog scroll padding to the sticky close button.
+   Reserve the header only when scrolling a document control into view. */
+#box:is([data-view=archive],[data-view=timeline],[data-view=intro]){scroll-padding-top:0}
+/* These three sheets keep the full height, so × and the tabs stay put when a short page gives way to a long one. */
+#box:is([data-view=archive],[data-view=timeline],[data-view=intro]){height:86svh}
+/* A title that wraps to two lines on a 320px screen makes the bar taller. × keeps to the top, as on one line. */
+#box:is([data-view=archive],[data-view=timeline],[data-view=intro]) #close{align-self:flex-start}
+#box:is([data-view=archive],[data-view=timeline],[data-view=intro]) #boxBody :is(button,a,summary,[tabindex]){scroll-margin-top:68px}
+#shelfBack{flex:none;font-size:14px;padding-inline:8px}
+#shelfBack:not([hidden])+#boxTitle{font-size:clamp(16px,3.5vw,20px);line-height:1.25;text-wrap:balance}
+.archiveMeta{display:flex;gap:.35rem .6rem;align-items:center;flex-wrap:wrap;margin:.9rem 0}
+.archiveMeta dl{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:.7rem;font-size:15px;line-height:1.55;margin:0}
+.archiveMeta dt{font-weight:700;color:#71381f}
+.archiveMeta dd{margin:0}
+.scanGate{background:#fff6dd;border-block:3px double #9d6b3e;padding:.9rem}
+#boxBody .scanGate h3{margin:0 0 .4rem;font-size:1.1rem}
+#boxBody .archiveLinks,#boxBody .sources{display:flex;gap:.25rem .85rem;align-items:center;flex-wrap:wrap}
+.archiveLinks button{max-width:100%;text-wrap:balance}
+.archiveEnd{border-top:1px dashed #947453;margin-top:1rem;padding-top:.75rem}
+.archiveLinks a,.cutting a,#boxBody .sources a,.pressTrail a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;text-wrap:balance;text-underline-offset:3px;line-height:1.5}
+#boxBody .sources span{max-width:100%}
+#boxBody .pressTrail li>a{grid-column:1/-1;justify-self:start;font-size:14px}
+#boxBody .pressTrail time{white-space:nowrap}
+@media(max-width:420px){
+  .dialog-title{padding-inline:10px}
+  .scanGate{padding:.65rem}
+  .archiveLinks{justify-content:center}
+  .archiveLinks button{width:100%}
+  #boxBody .sources{gap:0 .75rem}
+  #boxBody .sources a{min-width:calc(50% - .4rem)}
+  #boxBody .scanGate p{font-size:15px;line-height:1.55;margin-bottom:10px}
+  #boxBody .scanGate .archiveLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .scanGate button{font-size:14px;line-height:1.4;padding:6px 4px}
+  #box[data-view=archive] :is(#enlarge,#locate){padding-inline:6px;font-size:14px}
+  #box[data-view=archive] .catalog{margin-bottom:9px}
+}
+
+@media(max-width:420px) and (max-height:640px){
+  .opening main{padding-top:45px}
+  .invitation .disclaimer{line-height:1.4;margin-block:9px 4px}
+  .invitation .hook,.invitation .subtitle{margin-block:9px}
+  .invitation .start,.invitation #resumePlace+.start{margin-block:10px}
+}
+
+/* A low window leaves room for both start choices, even in landscape. */
+@media(orientation:landscape) and (max-height:500px){
+  .opening>header{padding-block:4px}
+  .opening main{padding:6px 0 10px;min-height:calc(100svh - 56px);width:min(94vw,700px)}
+  .opening .packet{width:100%}
+  .invitation{padding:7px}
+  .invitation .border{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);align-content:center;align-items:center;gap:8px 12px;padding:14px}
+  .invitation .rubber,.invitation .divider,.invitation .eyebrow,.invitation .edition{display:none}
+  .invitation .wax{position:relative;top:auto;left:auto;transform:rotate(-13deg);justify-self:center;grid-column:1;grid-row:1;width:45px}
+  .invitation h1{font-size:clamp(29px,5.2vw,44px);margin:0;grid-row:2;grid-column:1}
+  .invitation .subtitle{font-size:15px;line-height:1.35;letter-spacing:.02em;margin:0;grid-row:3;grid-column:1}
+  .invitation .hook,.invitation #resumePlace{grid-row:1;grid-column:2;margin:0;font-size:14px;line-height:1.45}
+  .invitation #resumePlace strong{font-size:16px}
+  .invitation .start,.invitation #resumePlace+.start{margin:0;display:grid;gap:6px;grid-row:2;grid-column:2;justify-content:stretch}
+  .invitation .start button{min-width:0;min-height:44px;font-size:15px;width:100%;padding:5px}
+  .invitation .disclaimer{grid-row:3;grid-column:2;font-size:13px;line-height:1.45;margin:0;text-align:left}
+  #box[open][data-view=first]:has(#begin){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto;width:min(96vw,840px);max-height:96svh;overflow:auto}
+  #box[data-view=first] .dialog-title{grid-column:1/-1;padding-block:4px}
+  #box:is([data-view=archive],[data-view=timeline],[data-view=intro]){max-height:96svh;height:96svh}
+  #box:is([data-view=archive],[data-view=timeline],[data-view=intro]) .dialog-title{padding-block:4px}
+  #box[data-view=archive] #boxBody{padding:8px 12px}
+  #box[data-view=archive] .catalog{grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.4fr);margin-bottom:8px;gap:4px}
+  #box[data-view=archive] .catalog button{font-size:14px;line-height:1.25}
+  #boxBody .scanGate{padding:6px 10px}
+  #boxBody .scanGate h3{font-size:16px;margin:0}
+  #boxBody .scanGate p{line-height:1.4;margin:2px 0 6px;font-size:15px}
+  #boxBody .scanGate .archiveLinks{gap:6px}
+  .scanGate button{padding:5px 8px;font-size:14px}
+  #box[data-view=first] #boxBody{grid-column:1/-1;min-height:0;padding:10px 16px;overflow:visible}
+  #box[data-view=first] :is(#begin,#beginCase){align-self:stretch;width:auto;min-width:0;padding:6px 3px;min-height:44px;font-size:14px;margin:6px}
+}
+@media(orientation:landscape) and (max-height:350px){
+  .invitation .border{gap:4px 9px;padding:10px}
+  .invitation .wax{width:37px}
+  #box[data-view=first] #boxBody{font-size:15px;line-height:1.45;padding:6px 12px}
+  #box[data-view=first] #boxBody :is(h3,p){margin-bottom:5px}
+}
+
+/* Identify the open volume and keep the timeline within reach while scrolling. */
+#box[data-view=archive] #boxTitle{margin:0 auto 0 0;min-width:0}
+#catalogTop{display:flex;flex-direction:column;align-items:flex-start;gap:0;line-height:1.3;padding:1px 4px;box-shadow:none;border:0;background:transparent}
+#catalogTop span{font:600 13px/1.38 system-ui,sans-serif;color:#184744;text-decoration:underline;text-underline-offset:2px}
+#catalogTop b{font-size:16px;text-wrap:balance}
+#timeline{font-size:14px;flex:none;padding:5px 10px;white-space:nowrap}
+#box[data-view=timeline] .pressTrail{margin-top:0}
+#box.storageOnly .preferences,#box.storageOnly #optionNotice,#box.storageOnly #optionNotice+h3{display:none}
+#box.storageOnly #boxBody p{margin-top:0}
+#boxBody #resetPanel{scroll-margin-top:6px}
+#boxBody .shelfNote{padding-left:.75em;border-left:3px solid var(--teal);font-size:14px;line-height:1.55}
+#box[data-view=options] #boxBody{line-height:1.55}
+#box[data-view=options] #boxBody h3{margin:12px 0 6px}
+#box[data-view=options] #boxBody p{margin-bottom:10px}
+#boxBody #resetPanel p{font-size:15px;line-height:1.55}
+#boxBody .preferences button span{min-width:0;text-align:start;text-wrap:balance}
+#boxBody .preferences button b{flex:none}
+/* The summary setting in Settings, with what it covers right under it (hidden on the cover's record sheet with the rest). */
+.preferences .briefPref{display:grid;gap:4px}
+.preferences .briefPref button{width:100%}
+#briefPrefNote{display:block;padding-left:8px;border-left:3px solid var(--claret);font-size:13px;line-height:1.55;color:#5b3c22;text-wrap:pretty}
+#briefPrefNote:lang(ja){word-break:auto-phrase}
+@media(max-width:1099px){
+  header .controls #topSettings{padding-inline:6px}
+}
+@media(min-width:770px) and (max-width:960px){
+  body:not(.opening)>header .controls .icon{display:none}
+  body:not(.opening)>header .controls button{padding-inline:5px;font-size:13px;min-width:44px}
+}
+@media(max-width:520px){
+  #foot:has(#caseArchive){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  #foot:has(#caseArchive) button{text-wrap:balance;line-height:1.4}
+  #foot:has(#caseArchive) #settings{grid-column:1/-1}
+  .dialog-title #timeline{padding-inline:7px}
+}
+@media(max-width:374px){
+  .controls button,header .controls #topSettings{padding-inline:4px;min-width:44px}
+  .controls{gap:3px}
+  .controls :is(#sound,#motion){gap:2px}
+  .opening>header{gap:3px;padding-inline:6px}
+  .opening .brand img{width:29px}
+  #boxBody .preferences button{font-size:15px;padding-inline:10px}
+  #boxBody #resetPanel{padding:10px}
+}
+@media(max-width:420px) and (max-height:640px){
+  .invitation .eyebrow{display:none}
+  .invitation .edition{font:600 13px/1.35 var(--serif);margin-top:5px;letter-spacing:0}
+  html[lang=en] .invitation .edition{font-family:system-ui,sans-serif}
+  .invitation h1{margin-block:8px}
+  .opening .border{padding-block:28px 10px}
+  .invitation .divider{margin-block:6px}
+}
+
+/* Keep the destination and its description together, even on a short screen. */
+#box[data-view=first] #boxBody{padding:12px 16px 14px;line-height:1.55}
+#box[data-view=first] .welcomeChoice{font-size:14px;color:var(--teal);margin:0 0 6px}
+#box[data-view=first] .welcomeMap{margin:0}
+#box[data-view=first] :is(#begin,#beginCase).welcomePath{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  width:calc(100% - 24px);min-width:0;margin:0 12px 12px;padding:12px 16px;text-align:start;
+  white-space:normal;line-height:1.45
+}
+/* The box of the name and its line only: a number kept with its unit in the line (.unbroken) stays in the text. */
+.welcomePath>span{display:grid;gap:3px;min-width:0}
+.welcomePath strong{font-size:17px}
+.welcomePath small{font-size:14px;line-height:1.5;font-weight:500;letter-spacing:0}
+#boxBody .sourceNotice{font-size:14px;line-height:1.55;color:var(--faded)}
+@media(max-width:399px),(max-height:520px){
+  #box[data-view=first] #boxBody{padding:8px 12px 10px;font-size:15px}
+  #box[data-view=first] :is(#begin,#beginCase).welcomePath{
+    margin:0 10px 10px;width:calc(100% - 20px);gap:6px;padding:9px 11px
+  }
+  .welcomePath strong{font-size:16px}
+}
+@media(orientation:landscape) and (max-height:500px){
+  #box[data-view=first] :is(#begin,#beginCase).welcomePath{margin:4px 6px 8px;width:auto;padding:7px 9px;align-self:stretch}
+  #box[data-view=first] #boxBody{line-height:1.4;padding-block:5px}
+  #box[data-view=first] .welcomeChoice{margin-bottom:3px}
+}
+
+/* A single line of orientation while reading a long page. */
+body>header:focus{outline:0}
+#deskMarker{
+  position:fixed;z-index:8;top:0;left:50%;transform:translateX(-50%);
+  width:min(100%,510px);min-height:44px;padding:4px 14px;gap:10px;justify-content:space-between;
+  border:1px solid #ad8a50;border-top:0;border-radius:0 0 8px 8px;
+  font:600 14px/1.35 system-ui,sans-serif;background:#122c35;color:#ffe8bd;box-shadow:0 3px 10px #120d0740
+}
+#deskMarker:focus-visible{background:#19434b;color:#fff3ce}
+@media (hover:hover){#deskMarker:hover{background:#19434b;color:#fff3ce}}
+#deskMarker:focus-visible{outline:2px solid #f8e7b5;outline-offset:-4px}
+#deskMarker span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#deskMarker strong{flex:none;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+#deskMarker.withGuide{justify-content:flex-start;gap:6px}
+#deskMarker.withGuide span{white-space:normal;text-align:start;text-wrap:balance}
+#deskMarker.withGuide strong{margin-left:auto}
+#deskMarker.withGuide::before,.guideLine::before{
+  content:"";flex:none;width:35px;aspect-ratio:1;background:url(art/guide.svg) center/contain no-repeat
+}
+@media(min-height:420px){
+  html:has(body:not(.opening)){scroll-padding-top:52px}
+}
+@media(max-width:769px){
+  #historyNav button{flex-direction:column;gap:0;line-height:1.12;padding:3px 1px}
+  #historyNav button span{display:inline;font-size:12px}
+  #historyNav #pageForward{flex-direction:column-reverse}
+  html[lang=en] body:not(.opening)>header{grid-template-columns:50px minmax(0,1fr) 50px}
+  #deskMarker{font-size:13px;padding-inline:9px}
+}
+#boxBody .guideLine{
+  display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;color:#fff2d4;
+  border-radius:6px;background:linear-gradient(110deg,#122d34,#174342);font-size:15px;line-height:1.55
+}
+#boxBody .guideLine::before{width:46px}
+#boxBody #switchNote.guideLine{text-wrap:balance}
+#boxBody .storageDetails{margin-block:0 12px;border-block:1px dashed #a99062}
+#boxBody .storageDetails summary{color:var(--teal);font-weight:700;font-size:15px;min-height:44px;padding-block:10px}
+#boxBody .storageDetails p{font-size:14px}
+#box[data-view=options] #switchNote{margin:8px 0 14px}
+#box[data-view=options] #reset{font-size:14px}
+@media(max-width:399px),(max-height:500px){
+  #boxBody .guideLine{font-size:14px;padding:6px 8px;gap:6px}
+  #boxBody .guideLine::before{width:36px}
+}
+@media(max-height:380px) and (orientation:landscape){
+  #boxBody .welcomeMap.guideLine{padding:3px 6px;line-height:1.35}
+  #boxBody .welcomeMap.guideLine::before{width:31px}
+}
+@media(forced-colors:active){
+  #deskMarker,#boxBody .guideLine{border:1px solid ButtonText}
+  #deskMarker:focus-visible{outline-color:Highlight}
+}
+/* Practice notes: the story clock, signs framed in running text, the TH prediction and the key's role. */
+#caseClock .clockNote{display:block;font:500 12px/1.45 system-ui,sans-serif;color:var(--faded);letter-spacing:0;margin-top:2px}
+.signChip{display:inline-flex;align-items:center;gap:1px;padding:1px 3px;margin:0 3px;border:1px solid #b28e58;border-radius:3px;background:#fff4d9;vertical-align:middle;line-height:1;color:#193639}
+.signChip .ideogram{width:1.3em;height:1.3em;flex:none}
+.chipWord{white-space:nowrap}
+.some .pairSign{display:block;margin-left:0;max-width:none;line-height:1.6;text-align:start}
+.some .signChip{display:inline-flex;flex-wrap:nowrap;gap:1px;margin:0 2px;max-width:none}
+.some .keyTo{display:inline-block;white-space:nowrap;margin:0;max-width:none}
+/* The count shown after the chips ("× 3") flows as text; its spoken copy is the .sr span beside it. */
+.some .pairSign .pairCount{display:inline;margin:0;max-width:none}
+.some .pairSign .sr{margin:0}
+#lesson .noteTask:has(+.noteTask){margin-bottom:0}
+#lesson .noteTask+.noteTask{margin-top:6px}
+#premise .keyRole{margin-top:5px}
+#lesson .guess{margin:12px 0 10px;padding:9px 10px;border:1px dashed #a07449;border-radius:4px;background:#fff6dc94}
+#lesson .guess p{margin:0}
+#lesson .guess .turnOptions{margin-top:8px}
+#lesson #guessNote{margin-top:7px;color:var(--teal);font-weight:600;font-size:14px}
+#lesson #guessNote:empty{margin:0}
+.afterNote{text-align:center;font-size:14px;color:var(--teal);margin:0 0 8px}
+@media(forced-colors:active){.signChip{border-color:CanvasText}}
+/* Finale: the old assumption, the sections named during the reading, and the notes beside the full text. */
+#premise .chapterLead{margin:0 0 6px;padding-left:8px;border-left:3px solid var(--faded);font-weight:600}
+#gridBox.hideSections .division{visibility:hidden}
+.sectionNote{margin:-4px auto 8px;text-align:center;font-size:13px;line-height:1.5;color:var(--faded)}
+.sectionNote .unbroken{white-space:nowrap}
+.sectionNote::before{content:"";display:inline-block;width:2.2em;margin-right:.45em;vertical-align:middle;border-top:1.5px dashed #532f18}
+#foldActions .foldWarn{margin:2px 0 0;font-size:14px}
+#foldActions .briefOption{justify-content:center;margin-bottom:4px;text-align:left}
+#proof :is(.fixSource,.spellAside,.holdNote){display:block;margin-top:5px;font-size:13px;line-height:1.5}
+#proof .fixSource{color:var(--faded)}
+#proof .spellAside{padding-left:8px;border-left:3px solid var(--claret)}
+#proof .holdNote{color:var(--teal);font-weight:700}
+/* At the questions about the dotted pairs, a narrow screen can bring the paper up and come back. */
+#proof .seePaper{display:flex;align-items:center;min-height:44px;margin-top:2px;padding-inline:0;font-size:14px}
+@media(min-width:770px){#proof .seePaper{display:none}}
+.spellNote{margin:-2px 0 10px;padding-left:8px;border-left:3px solid var(--claret);font-size:14px;line-height:1.55}
+#conclusion .verdict{margin:8px 0;padding:6px 9px;background:#fff8dd99;border-left:3px solid var(--teal)}
+/* The summary setting: letters 1-91 are read as in the full text, on the paper too (open cells). From letter 92 a plain
+   line takes the place of the running text, and each section counts the letters read as English. Plain ink, no reward. */
+#gridBox.briefPaper .decoded.open .glyph{visibility:hidden}
+#gridBox.briefPaper .decoded.open .plain{visibility:visible}
+.briefTally{margin:10px 0 8px;padding:6px 9px 7px;border-block:1px solid #a0825b73;background:#fff8dd80}
+.briefSwitch{margin:0 0 5px;font-size:14px;line-height:1.5;font-weight:600;color:#5b3c22}
+/* Scoped to the summary setting's counts: Practice 1's tally in lesson 4 shares the class names (.tally, .tallyHead)
+   and keeps its own stacked rows (round 4; the unscoped grid had squeezed it into three columns). */
+.briefTally .tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 10px;align-items:end}
+.briefTally .tallyHead{grid-column:1/-1;font-size:13px;font-weight:700;color:var(--faded);line-height:1.4}
+.tallyItem{display:grid;gap:1px;min-width:0;font-size:12px;line-height:1.35;color:#634833}
+.tallyItem>span{overflow-wrap:anywhere}
+.tallyItem b{font:700 15px/1.3 var(--mono);color:var(--teal);white-space:nowrap}
+.tallyItem i{display:block;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--teal) calc(var(--fill)*100%),#ccb48d 0)}
+:is(.briefSwitch):lang(ja){word-break:auto-phrase;text-wrap:pretty}
+@media(forced-colors:active){.briefTally{border-color:CanvasText}.tallyItem i{forced-color-adjust:none;background:linear-gradient(90deg,Highlight calc(var(--fill)*100%),GrayText 0)}}
+/* The way back up at row 9 is offered after going down (G19); flipping words, while reading across (G7). */
+.fixFlip:has(>[hidden]){display:none}
+/* The record's line of hints for the case files' guess, as under a solved chapter. */
+.cardHints{margin:3px 0 0;line-height:1.5}
+.cardHints small{color:#634833}
+@media(forced-colors:active){.sectionNote::before{border-top-color:CanvasText}}
+/* New finale notes wrap at phrase boundaries where the browser can, and avoid a lone last word. */
+/* The finale's notes, the fold page and the fixes: keep words such as 4列目 and 英語 whole where the browser can. */
+:is([data-stage="6"] #premise p,[data-stage="6"] #proof,#fold p,#foldTask,.foldWarn,#foldActions .briefOption,.sectionNote,.spellNote,#conclusion .verdict,#proof small){text-wrap:pretty}
+:is([data-stage="6"] #premise p,[data-stage="6"] #proof,#fold p,#foldTask,.foldWarn,#foldActions .briefOption,.sectionNote,.spellNote,#conclusion .verdict,#proof small):lang(ja){word-break:auto-phrase}
+/* The same for the notes of both practices, their guesses and the one-pair walk, the timeline and the path cards.
+   word-break:auto-phrase works in Chromium only; text-wrap:pretty also keeps WebKit from leaving one character
+   alone on a last line. Numbers with their units and the solvers' names are wrapped in .unbroken in the HTML. */
+:is(#proof,#premise p,.noteTask,.eeTotal,#pairStepNote,#decodeNote,#twinNote,#guessAsk,#lesson p,#teach,.casefile p,.pathCard p,.observation,#goal,#prompt,.briefOption){text-wrap:pretty}
+:is(#proof,#premise p,.noteTask,.eeTotal,#pairStepNote,#decodeNote,#twinNote,#guessAsk,#lesson p,#teach,.casefile p,.pathCard p,.observation,#goal,#prompt,.briefOption):lang(ja){word-break:auto-phrase}
+/* Practice, second round: splits kept on one line, the guess before the second P, one pair at a time, the magnifier note. */
+.unbroken{white-space:nowrap}
+#response .twinGuess{margin:2px 0 10px;padding:8px 10px;border:1px dashed #a07449;border-radius:4px;background:#fff6dc94}
+#response .twinGuess .turnOptions{margin-top:0}
+#response #twinNote{margin:7px 0 0;color:var(--teal);font-weight:600;font-size:14px;text-align:center}
+#response #twinNote:empty{display:none}
+.pairStep{position:sticky;top:52px;z-index:1;margin:4px 0 12px;padding:8px 10px;border:1px dashed #a07449;border-radius:4px;background:#fcf0d3;box-shadow:0 3px 4px #6b4a2a26}
+.pairStep p{margin:0 0 8px;line-height:1.55;min-height:3.1em}
+.pairStep .type{font-size:1.1em}
+.pairStep .turnOptions{margin-top:0}
+.repeatTable tbody tr.now{background:#ffe7a8;box-shadow:inset 3px 0 0 var(--claret)}
+#lens .lensNote{margin:6px 0 0;font-size:13px;line-height:1.5;text-align:center;color:#4c3b26}
+#lens .lensCount{display:block;font-size:13px;font-weight:600;color:#4c3b26}
+#lens #unmark{flex:none;white-space:nowrap}
+@media(forced-colors:active){.repeatTable tbody tr.now{outline:2px solid Highlight;outline-offset:-2px}}
+/* Round 3. Waiting for Play: a frame on Play (the pulse stops with reduced motion, the frame stays) and a line
+   just above it, in place of the gap and its count. The frame is a ring outside the border, clear of the focus outline. */
+#pause.awaiting{border-color:#9c5a1c;background:linear-gradient(#ffeab0,#f6cd73);color:#3c2410;box-shadow:0 0 0 2px #fff3cf,0 0 0 4px #b8641c}
+@media(prefers-reduced-motion:no-preference){#pause.awaiting{animation:awaitPlay 1.6s ease-in-out infinite}}
+@keyframes awaitPlay{50%{box-shadow:0 0 0 2px #fff3cf,0 0 0 7px #e0952f}}
+/* At an exception still to fix, the fix comes first: the frame stays, without the pulse that calls for Play. */
+#pause.awaiting.fixFirst{animation:none}
+.playCue{font-size:13px;font-weight:700;line-height:1.45;color:#7a3f12;min-width:0}
+@media(forced-colors:active){#pause.awaiting{outline:3px dashed Highlight;outline-offset:2px}}
+/* The guesses in practice carry the tag of the record's first step (pathType). */
+.guessCall{display:table;margin:0 0 5px;padding:1px 9px;border:1px solid #7d9a90;border-radius:999px;background:#f4f0d8;color:var(--teal);font-size:13px;font-weight:700;line-height:1.5}
+#response .twinGuess .guessCall{margin-bottom:6px}
+@media(forced-colors:active){.guessCall{border-color:CanvasText}}
+/* The guide's bubbles in a sender's note, one under another (each note has one now; the telegram's used to have two). */
+.memoGuide .speeches{display:grid;gap:8px;min-width:0}
+.memoGuide:not(.withGuide) .speeches{gap:6px}
+/* Practice 1's memo states the purpose first, in one sentence. */
+#lesson .noteGoal{font-weight:700;color:#17373b;padding-left:8px;border-left:3px solid var(--teal)}
+/* The same optional name on the welcome sheet and in settings. */
+#box[data-view=first]{max-height:96svh}
+#box:is([data-view=first],[data-view=options]){max-width:96vw}
+#boxBody .welcomeMap.guideLine{line-height:1.45}
+.playerField label{text-wrap:balance}
+@media(max-width:399px){
+  #box[data-view=first] .dialog-title{padding-block:5px}
+  #box[data-view=first] .welcomePath small{line-height:1.38}
+  #box[data-view=first] :is(#begin,#beginCase).welcomePath{padding:7px 10px;margin-block-end:8px}
+  #boxBody .playerField{margin:0 0 8px}
+  #boxBody .playerField label{font-size:14px}
+}
+/* Keep the entire welcome sheet scrollable, including validation messages. */
+@media(orientation:portrait),(min-height:501px){
+  #box[open][data-view=first]:has(#begin){display:block;overflow:auto}
+  #box[data-view=first]:has(#begin) #boxBody{overflow:visible}
+}
+.playerField{display:grid;gap:5px;min-width:0;line-height:1.45;margin:4px 0 12px}
+.playerField label{font-size:15px;font-weight:700}
+.playerField textarea{font:inherit;font-size:16px;width:100%;min-width:0;min-height:44px;padding:9px 10px;border:1px solid var(--faded);border-radius:4px;background:#fff9e9;color:var(--ink);resize:vertical}
+.playerField textarea::placeholder,.playerField small{color:var(--faded);opacity:1}
+.playerField small{font-size:14px}
+.playerField textarea[aria-invalid=true]{border:2px solid var(--claret)}
+#playerError{color:var(--claret);font-weight:700}
+#playerError:empty{display:none}
+.playerField textarea:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media(forced-colors:active){
+  .playerField textarea:focus-visible{outline-color:Highlight}
+  .playerField textarea[aria-invalid=true]{border:3px double CanvasText}
+  .preferences .paceRow button[aria-pressed=true]{border:3px double Highlight}
+}
+/* Settings: the reading pace, a row like the switches above and below it. */
+.preferences .paceRow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px 4px 14px;border:1px solid #825f3c95;border-radius:5px;background:linear-gradient(#fff5d8cf,#f0d8a6a6);font-weight:700;font-size:16px}
+.preferences .paceRow>span{flex:1 1 auto;min-width:0;text-wrap:balance}
+.preferences .paceRow .turnOptions{margin:0;gap:6px;flex:none;max-width:100%;flex-wrap:wrap}
+.preferences .paceRow button{min-width:4.2em;padding-inline:8px;font-size:15px;white-space:nowrap}
+.preferences .paceRow .turnOptions button{flex:1 1 auto;justify-content:center}
+@media(max-width:480px){
+  #boxBody .preferences .paceRow{flex-direction:column;align-items:stretch;gap:4px;font-size:15px;padding:6px}
+  #boxBody .preferences .paceRow>span{padding-inline:4px}
+  #boxBody .preferences .paceRow button{min-width:44px;padding-inline:5px;font-size:14px}
+}
+/* The dotted pairs pointed out from a narrow screen's note (seePaper). */
+#gridBox.pointing .traces path.future{stroke-width:5;opacity:1}
+@media(prefers-reduced-motion:no-preference){#gridBox.pointing .traces path.future{animation:pointPairs .8s ease-in-out 2}}
+@keyframes pointPairs{50%{stroke-width:7}}
+/* A review with the peaks hidden keeps the tried bar's height back until its "Read on" (table.js withheld). */
+#graph.masked.review .bar[aria-pressed=true]:not(.opened) i{height:50%}
+#graph.masked.review .bar[aria-pressed=true]:not(.opened):before{bottom:calc(50% + 3px)}
+/* Round 4. Slow beside Play (H1): the same setting as Settings & progress, a switch pressed while the replay is slow. */
+#slow[aria-pressed=true]{background:#184744;color:#fff7df;box-shadow:inset 0 -3px 0 #fff7df99}
+/* The switch is as wide as its word, so the three buttons beside it keep one-line labels; below 400 px and in the narrow
+   notebook column of 770-899 px, Forward 1 and End also drop their icons ("Forward 1" would take two lines in English). */
+#slow{flex:0 0 auto;min-width:48px}
+@media(max-width:399px),(min-width:770px) and (max-width:899px){.transport :is(#step,#skip) .icon{display:none}}
+@media(forced-colors:active){#slow[aria-pressed=true]{border:3px double Highlight}}
+/* H2: a narrow screen makes the line over Play larger, as a label of the button right below it, on one line beside a
+   three-digit counter (the longest, "直してから「再生」で続きます", at 320 px as well), so it keeps the height of the line it
+   stands in for (the gap and its count) and a held note brought into view with Play stays in view. Below 400 px the
+   counter gives up the room kept for the pin, which a reading page hides there. */
+@media(max-width:769px){
+  .playCue{font-size:15px;line-height:1.2;padding:0 8px 0 6px;border-radius:4px;background:#ffe8b0;box-shadow:inset 3px 0 0 #b8641c}
+}
+@media(max-width:399px){.reading #counter{padding-right:2px}}
+@media(max-width:359px){.playCue{font-size:14px;padding-inline:5px 6px}}
+@media(forced-colors:active){.playCue{border:1px solid CanvasText}}
+/* H3: the goal line over the graph keeps the height of two lines, so a press on − or + changes less above them. */
+#goal{min-height:2.9em}
+/* H12, K22: Practice 1's answer to the TH guess at letter 81, set apart under its note with the guess's tag. */
+#proof .guessAnswer{display:block;margin-top:6px}
+#proof .guessAnswer .guessCall{margin-bottom:3px}
+/* H20: the dotted pairs, a little thicker on a narrow screen; a pair found is drawn solid and its two cells ringed. */
+@media(max-width:769px){.traces path.future{stroke-width:4.5;opacity:.82}}
+.traces path.future.found{stroke-dasharray:none;stroke-width:4;opacity:.92}
+.cell.hunted .ink-ring{stroke:#a53624;stroke-width:2.2;fill:#ffe39c}
+#proof .huntTally{display:block;margin-top:2px;color:#7a3f12}
+@media(forced-colors:active){.cell.hunted .ink-ring{stroke:Highlight;stroke-width:3}}
+/* H18: a narrow screen can enlarge the paper of symbols (paperZoom), scrolled sideways in its box. */
+#paperZoom{display:none}
+@media(max-width:769px){
+  #paperZoom{display:inline-flex}
+  #paperZoom[aria-pressed=true]{background:#184744;color:#fff7df}
+  /* justify-items: the box's own place-items:center centered the wide paper in Chromium's block layout too, so its left
+     columns lay before the start of the scroll, out of reach. The paper's own padding: room for the numbers beside the
+     heads of pairs drawn as two lines, just outside the drawing (V1-7), inside what scrolls in every engine (WebKit
+     leaves the box's end padding out of it). */
+  #gridBox.enlarged{display:block;justify-items:start;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:6px}
+  #gridBox.enlarged .chart{box-sizing:border-box;width:calc(var(--paperWidth) + 28px);padding-inline:14px;max-width:none;max-height:none}
+}
+@media(forced-colors:active){#paperZoom[aria-pressed=true]{border:3px double Highlight}}
+/* H28 (a), 3.3: the answers to the questions of Practice 1's lesson 4 and before the telegram, under their choices. */
+#lesson #pairNote,#lesson #acrossNote{margin-top:7px;color:var(--teal);font-weight:600;font-size:14px;line-height:1.55}
+#lesson #pairNote:empty,#lesson #acrossNote:empty{margin:0}
+#lesson .acrossStrip{margin-top:8px}
+/* Round 4, the finale. H28 (b): the first question (Z408's way, read across?) in the opening, as the guesses of the
+   practice letters; its answer, row 1 in letters beside its symbols, comes under the two choices. */
+#premise .guess{margin:10px 0;padding:9px 10px;border:1px dashed #a07449;border-radius:4px;background:#fff6dc94}
+#premise .guess p{margin:0}
+#premise .guess .turnOptions{margin-top:8px}
+#premise #rowNote{margin-top:7px;color:var(--teal);font-weight:600;font-size:14px;line-height:1.55}
+#premise #rowNote:empty{margin:0}
+#premise .acrossStrip{margin-top:8px}
+/* H10: the step right in words, under its arrows; H27: where the way back up came from, once it is offered. */
+.foldMap .foldWrap{grid-column:2;font-size:13px;line-height:1.45;color:#5b4632;padding-left:2px}
+#fold .foldSource{margin:4px 0 6px;padding-left:8px;border-left:3px solid var(--faded);font-size:14px;line-height:1.55;color:#4a3a2a}
+/* H18: the way up to the paper from a card (its green ring) and from row 15 at letter 249 (the ringed cell), on a narrow
+   screen only, as at the dotted pairs; the ring is pointed out as the dotted lines are. */
+#scraps .seePaper{display:flex;align-items:center;min-height:44px;margin:0 0 2px;padding-inline:0;font-size:14px}
+@media(min-width:770px){#scraps .seePaper{display:none}}
+#gridBox.pointing :is(.cell.active,.cell.point) .ink-ring{stroke-width:4}
+@media(prefers-reduced-motion:no-preference){#gridBox.pointing :is(.cell.active,.cell.point) .ink-ring{animation:pointRing .8s ease-in-out 2}}
+@keyframes pointRing{50%{stroke-width:6}}
+/* H18's switch makes four buttons under a paper of symbols on a narrow screen: each label keeps one line (they share
+   the row by their length, without icons). */
+@media(max-width:769px){
+  .instrument:has(#paperZoom:not([hidden])) button{flex:1 1 auto;padding-inline:4px;white-space:nowrap}
+  .instrument:has(#paperZoom:not([hidden])) .icon{display:none}
+}
+/* H14: a letter read is a page of answers (its text, notes and the way on), long beside its paper. From 770px to 1023px
+   the notebook's column is narrow, so these pages take one column, the paper above the notes, at a width for reading
+   (table.js answerLayout: the read letters of the practices and the finale's dawn). The case files' Z408 page with the
+   full message does the same (story.css). */
+@media(min-width:770px) and (max-width:1023px){
+  #deck.answer{grid-template-columns:minmax(0,46rem);justify-content:center}
+}
+
+/* The archive's keys of the solved letters (archive.js keyPage, 3.3 and 4.6). The three tabs share the row as Z408's parts
+   do; a name on two lines (How it was solved) keeps the three the same height. The window keeps its fixed height. */
+#boxBody .keyTabs{align-items:stretch;margin:0 0 12px}
+#boxBody .keyTabs button{line-height:1.25;text-wrap:balance;padding-block:5px}
+#boxBody .bookPoints{margin:0 0 12px;padding-left:1.2em;font-size:15px;line-height:1.6}
+#boxBody .bookPoints li+li{margin-top:3px}
+#boxBody .bookTag{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--faded)}
+/* One row a letter: the letter, then its symbols, the most used first, each with its count under it. A row wraps between
+   symbols only. A framed symbol (set by the guess, D5) is outlined as the K of the KILL strips (.zc.same), so its box
+   keeps its size. */
+#boxBody .bookRows{list-style:none;margin:0 0 14px;padding:0;border-top:1px solid #aa895e}
+.bookRows li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 6px;align-items:start;padding:5px 0 4px;border-bottom:1px dashed #a6885e8c}
+.bookRows li>b{font:700 17px/1.6 var(--mono);color:var(--teal);text-align:center;padding-top:1px}
+.bookSigns{display:flex;flex-wrap:wrap;gap:3px 2px;min-width:0}
+.bookSign{display:grid;justify-items:center;width:26px;padding:3px 0 2px;color:#1a3046;border-radius:3px}
+.bookSign .ideogram{display:block;width:21px;height:21px;margin:0}
+.bookSign small{font:700 12px/1.2 var(--mono);color:var(--ink)}
+.bookSign.framed{outline:2px solid var(--teal);outline-offset:-2px}
+/* How it was solved: each step's name, then this desk and what really happened, one under the other at every width. */
+#boxBody .bookStep{margin:16px 0 4px;font-size:16px;color:#15383b}
+#boxBody .keyBook>p:first-child+.bookStep{margin-top:10px}
+#boxBody .bookPair{margin:0 0 6px;padding-left:9px;border-left:3px solid #c9ad80}
+.bookPair dt{font-size:13px;font-weight:700;line-height:1.5;color:var(--teal)}
+.bookPair dd{margin:0 0 5px;font-size:15px;line-height:1.65}
+#boxBody .bookList{margin:0 0 10px;padding-left:1.2em;font-size:15px;line-height:1.65}
+/* Japanese wraps between phrases where the browser can (Chromium); names and numbers with units are kept whole in the
+   text itself (.unbroken), for Firefox and WebKit too. */
+:is(.keyBook p,.bookPair dd,.bookPoints li,.bookList li,#boxBody .shelfNote,.archiveMeta dd):lang(ja){word-break:auto-phrase;text-wrap:pretty}
+/* The Solution tab: the message as in the case files (story.css .z408Text) and the dawn (.spellNote), with names of its
+   own; the counts by section take the summary setting's look (.briefTally). */
+#boxBody .bookHead{margin:0 0 6px;font:700 17px/1.4 var(--serif);color:#15383b}
+.bookHead:focus{outline:0;box-shadow:none}
+#boxBody .bookResult .caseWarning{margin:0 0 4px}
+#boxBody .bookText{margin:6px 0 10px;font:700 15px/1.75 var(--mono);letter-spacing:.02em;color:#173234;overflow-wrap:anywhere}
+.bookTail{border-bottom:1px dashed currentColor}
+#boxBody .bookGist{margin:0 0 12px;line-height:1.75}
+#boxBody .bookSpell{margin:-2px 0 10px;padding-left:8px;border-left:3px solid var(--claret);font-size:14px;line-height:1.55}
+#boxBody .bookResult .textLink{display:flex;min-height:44px;margin:0 0 10px;font-size:15px}
+#boxBody .bookScans{margin:6px 0 0}
+#boxBody .bookScans .textLink{min-height:44px;font-size:15px}
+/* A letter's card in the box: the line that adds or opens its key (D3), its button as wide as the card allows. */
+.archiveMeta dd .bookFile{min-height:44px;margin:2px 0;padding:5px 10px;font-size:15px;line-height:1.35;text-align:start;justify-content:flex-start;text-wrap:balance;max-width:100%}
+/* The finale's key, under the verdict at dawn (table.js #finaleKey). */
+#finaleKey{display:flex;width:100%;margin:4px 0 8px;text-wrap:balance}
+@media(max-width:400px){#boxBody .keyTabs button{font-size:14px;padding-inline:2px}}
+@media(max-width:360px){
+  .bookSign{width:22px}
+  .bookSign .ideogram{width:18px;height:18px}
+  .bookRows li{grid-template-columns:24px minmax(0,1fr);gap:0 4px}
+}
+/* A low landscape window puts the six items on one row (above); the keys keep their row of two. */
+@media(orientation:landscape) and (max-height:500px){
+  #box[data-view=archive] .catalog.keyShelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(forced-colors:active){
+  .bookSign.framed{outline-color:Highlight}
+  #boxBody .bookPair{border-left-color:CanvasText}
+}

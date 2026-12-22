@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="22" viewBox="0 0 96 22"
+     class="desk-trace" aria-hidden="true" focusable="false" pointer-events="none">
+  <style>@media (forced-colors:active){.desk-trace{display:none}}</style>
+  <defs>
+    <linearGradient id="desk-review-edge-ink">
+      <stop offset="0%" stop-color="#78280e"/>
+      <stop offset="25%" stop-color="#b42d18"/>
+      <stop offset="49%" stop-color="#9b2714"/>
+      <stop offset="81%" stop-color="#a43920"/>
+      <stop offset="100%" stop-color="#76200f"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-4 23 4)" fill="none" stroke="#a72e17" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12.6 2.15L12.66 4.18Q12.75 5.3 14.18 5.3H17.5M18.36 5.25L27.28 5.27M28 5.24L32.2 5.29Q33.7 5.33 33.72 4V3.15" stroke="url(#desk-review-edge-ink)" stroke-width="1.28" opacity=".95"/>
+    <path d="M14.5 2.2V3.45H20M20.8 3.45H31.85V3.1" stroke-width=".81" opacity=".86"/>
+  </g>
+  <path d="M14 6.16l.96 -.24 .2 .49 -.92 .24ZM20 4.58l.75-.1-.29.46ZM29.45 4.5l1.1-.2-.15.63-1 .08Z" fill="#962712" opacity=".8"/>
+</svg>

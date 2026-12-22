@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="夜の机に届いた手紙を開き、4通の練習で紙の上の変化を追います。事件編ではゾディアック事件の4つの暗号文と当時の資料を見比べ、最後に自分の調査記録を画像で残せます。">
+<link rel="canonical" href="https://ipusiron.github.io/zodiac-cipher-solvers-desk/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ゾディアック暗号解読机 | Zodiac Cipher Solver's Desk">
+<meta property="og:description" content="夜の机に届いた手紙を開き、4通の練習で紙の上の変化を追います。事件編ではゾディアック事件の4つの暗号文と当時の資料を見比べ、最後に自分の調査記録を画像で残せます。">
+<meta property="og:url" content="https://ipusiron.github.io/zodiac-cipher-solvers-desk/">
+<meta property="og:image" content="https://ipusiron.github.io/zodiac-cipher-solvers-desk/assets/screenshot.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="夜の机に封筒と手紙が並ぶゾディアック暗号解読机の表紙">
+<meta name="twitter:card" content="summary_large_image">
+<title>ゾディアック暗号解読机</title>
+<link rel="icon" href="art/rose.svg">
+<link rel="stylesheet" href="table.css">
+<link rel="stylesheet" href="clues.css">
+<link rel="stylesheet" href="post.css">
+<link rel="stylesheet" href="story.css">
+<link rel="stylesheet" href="familiar.css">
+<link rel="stylesheet" href="ending.css">
+<link rel="stylesheet" href="desk-art.css">
+<link rel="stylesheet" href="gestures.css">
+<link rel="stylesheet" href="card.css">
+<script defer src="data.js"></script>
+<script defer src="sound.js"></script>
+<script defer src="ink.js"></script>
+<script defer src="archive.js"></script>
+<script defer src="clues.js"></script>
+<script defer src="post.js"></script>
+<script defer src="familiar.js"></script>
+<script defer src="folio.js"></script>
+<script defer src="story.js"></script>
+<script defer src="ending.js"></script>
+<script defer src="record.js"></script>
+<script defer src="desk-art.js"></script>
+<script defer src="gestures.js"></script>
+<script defer src="chapter-end.js"></script>
+<script defer src="card.js"></script>
+<script defer src="table.js"></script>
+</head>
+<body class="opening">
+<div class="scene" aria-hidden="true">
+  <div class="window"><div class="sunrise"></div><div class="stars"></div><i class="moon"></i><div class="bay"></div></div>
+  <div class="wood"></div><div class="glow"></div>
+  <div class="lamp"><i></i><img src="art/lamp.svg" alt=""></div>
+  <img class="quill" src="art/quill.svg" alt="">
+  <div id="dust"></div>
+</div>
+<header tabindex="-1">
+  <div class="brand"><img src="art/rose.svg" alt=""><button id="titleHome" type="button" hidden><span id="gameName">ゾディアック暗号解読机</span><span id="homeLabel"></span></button></div>
+  <div id="historyNav" hidden>
+    <button id="pageBack" type="button" disabled></button>
+    <button id="pageForward" type="button" disabled></button>
+  </div>
+  <div class="controls">
+    <button id="archive" type="button" aria-haspopup="dialog" aria-controls="box"></button>
+    <button id="sound" type="button" hidden></button>
+    <button id="motion" type="button"></button>
+    <button id="topSettings" type="button" aria-haspopup="dialog" aria-controls="box"></button>
+    <button id="lang" type="button">EN</button>
+  </div>
+</header>
+<button id="deskMarker" type="button" hidden><span></span><strong></strong></button>
+<div id="notice" role="status" aria-atomic="true"></div>
+<main id="main">
+  <section id="cover"></section>
+  <section id="game" hidden>
+    <nav id="letters"></nav>
+    <section id="story" hidden aria-labelledby="caseTitle"></section>
+    <div id="deck">
+      <article class="paper manuscript">
+        <div class="sheetTitle"><div><div id="issue" class="fine"></div><span id="caseClock"></span><h1 id="paperTitle" tabindex="-1"></h1></div>
+          <button id="helper" type="button" aria-expanded="false" aria-controls="advice"></button>
+        </div>
+        <p id="prompt"></p>
+        <aside id="advice" hidden></aside>
+        <div id="gridBox"></div>
+        <div id="traceTypes" hidden></div>
+        <div class="instrument"><button id="zoom" type="button" aria-expanded="false" aria-controls="lens"></button><button id="inspect" type="button"></button><button id="toGraph" class="bridge" type="button"></button></div>
+        <section id="lens" hidden></section>
+      </article>
+      <article class="paper notebook">
+        <div class="pin"></div>
+        <section id="lesson" hidden></section>
+        <section id="experiment">
+          <div class="graphTitle"><h2 id="question"></h2><button id="toPaper" class="bridge textLink" type="button"></button></div>
+          <div id="premise"></div>
+          <div id="goal" aria-live="polite"></div>
+          <div id="graph"></div>
+          <div class="highBars" id="peaks" hidden></div>
+          <div class="dial"><button id="less" type="button">−</button>
+          <input id="range" type="range" min="1" max="30" step="1" value="1">
+          <button id="more" type="button">+</button></div>
+          <div id="reading"></div>
+          <div id="response"></div>
+          <div id="ledger"></div>
+        </section>
+        <section id="fold" hidden></section>
+        <section id="playback" hidden>
+          <div class="flex"><b id="where" class="fine"></b><span id="counter"></span></div>
+          <progress id="progress" max="340" value="0"></progress>
+          <div class="transport"><button id="pause"></button><button id="step"></button><button id="skip"></button></div>
+          <div id="scenes"></div>
+          <h2 id="beat"></h2><div id="proof"></div>
+          <div id="translated" lang="en" dir="ltr"></div>
+          <div id="conclusion"></div>
+          <div id="after"></div>
+          <button type="button" class="textLink" id="reselect"></button>
+        </section>
+      </article>
+    </div>
+    <footer id="foot"></footer>
+  </section>
+  <section id="post" hidden></section>
+  <section id="memory" class="paper" hidden></section>
+</main>
+<footer class="outbound">
+  <a tabindex="0" href="https://hackinglab.online/" rel="noopener noreferrer" target="_blank">Hacking Lab Online ↗</a>
+  <a id="repos" tabindex="0" href="https://github.com/ipusiron/zodiac-cipher-solvers-desk" rel="noopener noreferrer" target="_blank">GitHub · Zodiac Cipher Solver's Desk ↗</a>
+</footer>
+<dialog id="box" aria-labelledby="boxTitle"><div class="dialog-title"><button id="shelfBack" type="button" hidden></button><h2 id="boxTitle"></h2><button id="timeline" type="button" hidden></button><button id="close" type="button" autofocus>×</button></div><div id="boxBody"></div></dialog>
+<p class="sr" id="announce" role="status" aria-atomic="true"></p>
+<noscript>ブラウザーでJavaScriptを有効にしてください。 Please enable JavaScript to play.</noscript>
+</body></html>

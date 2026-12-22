@@ -1,0 +1,91 @@
+{
+  "data_js_snippet": "  // Practice 2 (stage 1): one symbol per letter, none of them used by stage 5. q and z as in Z408 (M, D).\n  1: {\n    kind: \"sub\", rows: 6, cols: 15,\n    sheet: [\n      \"≈◇✳☂≈⬡⧗☆∞☆⬡⧗♡◇☆\",\n      \"0⬡☂☆♡◇☆⧗☆✳≈⬡z☆☆\",\n      \"☂|[j◇☆⧗☆≈[♡◇☆≈◇\",\n      \"✳☂≈∞☆☆z♡◇☆⌂✳j◇♡\",\n      \"✳⌂✳j◇♡♡◇☆⌂⬡q☂≈⌂\",\n      \"☆☆☂y☆⌂⌂q?|⧗✳☆∞z\",\n    ].join(\"\"),\n    key: {\"⬡\": \"A\", \"0\": \"C\", \"z\": \"D\", \"☆\": \"E\", \"|\": \"F\", \"j\": \"G\", \"◇\": \"H\", \"✳\": \"I\", \"⌂\": \"L\", \"q\": \"M\", \"∞\": \"N\", \"[\": \"O\", \"☂\": \"P\", \"⧗\": \"R\", \"≈\": \"S\", \"♡\": \"T\", \"y\": \"W\", \"?\": \"Y\"},\n    text: \"Ships are near the cape. There is a deep fog here, so the ships need the light. I light the lamp. Sleep well, my friend.\",\n  },\n  // Practice 3 (stage 2): the key of stage 5, all 50 symbols; LIGHTHOUSE fits row 1 only at symbol 4.\n  2: {\n    kind: \"homo\", rows: 9, cols: 15,\n    sheet: [\n      \"_#27>/#_#^Z)*6%\",\n      \"BMK9&U_#*-J<4@S\",\n      \"D3:ESNWAXFAFOZT\",\n      \"+#.;CL>5)G&7>/#\",\n      \"_%#.YR1<(OMA/#+\",\n      \"BK24T8^FY>@6&SD\",\n      \"HC#EPJSN9;OAP>7\",\n      \"Y)GL:V:%#*7R1<Z\",\n      \"U(AY+#.6ZW3>92;\",\n    ].join(\"\"),\n    key: {\"B\": \"A\", \"J\": \"A\", \"L\": \"A\", \"R\": \"A\", \"V\": \"B\", \"-\": \"C\", \"K\": \"D\", \"*\": \"E\", \".\": \"E\", \"2\": \"E\", \"4\": \"E\", \"@\": \"E\", \"D\": \"E\", \"E\": \"E\", \"N\": \"E\", \"8\": \"F\", \"/\": \"G\", \"F\": \"G\", \"#\": \"H\", \">\": \"I\", \"A\": \"I\", \"7\": \"L\", \"Y\": \"L\", \"1\": \"M\", \"M\": \"N\", \"U\": \"N\", \"W\": \"N\", \"X\": \"N\", \"&\": \"O\", \"O\": \"O\", \"^\": \"O\", \"<\": \"P\", \"T\": \"P\", \"3\": \"R\", \"5\": \"R\", \"H\": \"R\", \")\": \"S\", \"6\": \"S\", \"9\": \"S\", \";\": \"S\", \"%\": \"T\", \"(\": \"T\", \"+\": \"T\", \"C\": \"T\", \"G\": \"T\", \"_\": \"T\", \"Z\": \"U\", \"S\": \"V\", \"P\": \"W\", \":\": \"Y\"},\n    text: \"The lighthouse stands on the cape. Every evening I go up the stairs to light the lamp. Tonight a deep fog lies over the waves, so I will stay by the lamp until the sun rises.\",\n  },",
+  "practice2": {
+    "new_shapes_svg": {
+      "☆": "<path d=\"M0.0 -8.6 L2.2 -3.0 L8.2 -2.7 L3.5 1.1 L5.1 7.0 L0.0 3.7 L-5.1 7.0 L-3.5 1.1 L-8.2 -2.7 L-2.2 -3.0Z\"/>",
+      "◇": "<path d=\"M0 -8.6L7 0 0 8.6 -7 0Z\"/>",
+      "♡": "<path d=\"M0 7.6C-4.6 3.8 -8.4 0.6 -8.4 -3A4.2 4.2 0 0 1 0 -5.2A4.2 4.2 0 0 1 8.4 -3C8.4 0.6 4.6 3.8 0 7.6Z\"/>",
+      "≈": "<path d=\"M-8.5 -2.6Q-6.4 -5.6 -4.2 -2.6T0 -2.6T4.2 -2.6T8.5 -2.6M-8.5 4.2Q-6.4 1.2 -4.2 4.2T0 4.2T4.2 4.2T8.5 4.2\"/>",
+      "⧗": "<path d=\"M-6.8 -8H6.8L0 0ZM-6.8 8H6.8L0 0Z\"/>",
+      "✳": "<path d=\"M0 -8.6V8.6M-8.6 0H8.6M-6.1 -6.1L6.1 6.1M6.1 -6.1L-6.1 6.1\"/>",
+      "⌂": "<path d=\"M-7 8.2V-1.2L0 -8.4 7 -1.2V8.2Z\"/>",
+      "⬡": "<path d=\"M0.0 8.0 L-6.9 4.0 L-6.9 -4.0 L-0.0 -8.0 L6.9 -4.0 L6.9 4.0Z\"/>",
+      "∞": "<path d=\"M0 0C2.6 -4.4 8.4 -4.6 8.4 0S2.6 4.4 0 0S-8.4 -4.6 -8.4 0S-2.6 4.4 0 0Z\"/>",
+      "☂": "<path d=\"M-8.6 0.4A8.6 8.2 0 0 1 8.6 0.4ZM0 0.4V6.4Q0 8.8 -2.6 8.8Q-4.4 8.8 -4.4 7\"/>"
+    },
+    "names": {
+      "☆": [
+        "星",
+        "star"
+      ],
+      "◇": [
+        "ひし形",
+        "diamond"
+      ],
+      "≈": [
+        "2本の波",
+        "two waves"
+      ],
+      "✳": [
+        "8本の線の星",
+        "eight-spoked star"
+      ],
+      "♡": [
+        "ハート",
+        "heart"
+      ],
+      "☂": [
+        "傘",
+        "umbrella"
+      ],
+      "⌂": [
+        "家",
+        "house"
+      ],
+      "⬡": [
+        "六角形",
+        "hexagon"
+      ],
+      "⧗": [
+        "砂時計",
+        "hourglass"
+      ],
+      "∞": [
+        "横にした8の字",
+        "sideways eight"
+      ],
+      "z": [
+        "丸に十字",
+        "circle with a cross"
+      ],
+      "q": [
+        "丸に斜めの線",
+        "circle with a slanted line"
+      ],
+      "j": [
+        "かぎ",
+        "hook"
+      ],
+      "|": [
+        "縦の線",
+        "upright line"
+      ],
+      "[": [
+        "逆向きのかぎ",
+        "reversed hook"
+      ],
+      "0": [
+        "丸に8の字",
+        "circle with an eight"
+      ],
+      "y": [
+        "鏡に映したY",
+        "mirrored Y"
+      ],
+      "?": [
+        "馬てい形",
+        "horseshoe"
+      ]
+    }
+  }
+}

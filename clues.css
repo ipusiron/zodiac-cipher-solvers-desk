@@ -1,0 +1,70 @@
+/* The same symbol appears on the paper and in the key. */
+.clueStart{margin-bottom:.3em;line-height:1.4}
+.clueStart>span[aria-hidden]{display:flex;flex-wrap:wrap;align-items:center;gap:.3em}
+.clueKey{display:inline-flex;align-items:center;gap:.15em;border:1px solid var(--faded);padding:.05em .35em;border-radius:.2em}
+.clueWord{display:inline-flex;align-items:center;gap:.3em;white-space:nowrap}
+.clueStart b,.clueSaved b{font:700 1.2rem/1.25 var(--mono);color:var(--teal)}
+.clueKey .clueWord{gap:.15em}
+.clueShape{display:block;margin-top:.25em;font-size:13px;line-height:1.5;color:var(--faded);text-wrap:pretty}
+.clueShape:lang(ja){word-break:auto-phrase}
+.clueStart .ideogram,.clueNote .ideogram{width:1.45em;height:1.45em}
+
+/* Grid labels remain ordinary text. The arrow scales between the two cells. */
+.clueNote{margin:0 0 1em;border-top:1px dashed var(--faded);padding-top:.6em}
+.clueNote strong{color:var(--teal)}
+.clueStrip,.clueSaved{display:grid;align-items:center;text-align:center;margin:.4em auto .6em;font:700 .9375rem/1.5 var(--mono)}
+.clueStrip{grid-template-columns:repeat(8,minmax(0,1fr));max-width:22em}
+.clueStrip>span,.clueSaved>span{min-width:0;display:grid;justify-items:center;padding:.12em 0}
+.clueStrip>span:nth-child(-n+8),.clueStrip>b{color:var(--faded)}
+.clueFrom{color:var(--claret);border:2px solid;border-radius:50%}
+.clueTo{color:var(--teal);border:2px solid;border-radius:.18em}
+.clueLink{grid-column:3/-1;width:100%;height:1.75em;fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.clueShift .clueLink{grid-column:5/-1}
+.clueSaved{grid-template-columns:repeat(6,minmax(0,1fr));max-width:16em;border:1px solid var(--faded);border-radius:.25em}
+.clueSaved b{width:100%;border-top:1px dashed var(--faded);margin-top:.15em;padding-top:.15em}
+
+/* The three fixes in the finale: the reading left as written beside the repaired one. */
+.fixPair{display:grid;gap:3px;margin:7px 0 8px;padding:5px 9px;background:#fff8dd99;border-left:3px solid var(--claret)}
+.fixPair>div{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:8px;align-items:baseline}
+.fixPair dt{font-size:13px;font-weight:700;color:var(--faded);line-height:1.5}
+.fixPair dd{margin:0;line-height:1.5;overflow-wrap:anywhere}
+.fixPair dd.type{font-weight:700;font-size:15px;letter-spacing:.03em;overflow-wrap:normal}
+.fixPair dd .ideogram{width:1.3em;height:1.3em;margin-right:4px}
+.fixPair mark{background:#ffe09a;color:#62301a;padding-inline:1px}
+.fixPair>div:first-child mark{background:#f4c7b4;color:#7b2413}
+.fixLetters{letter-spacing:.08em;color:var(--teal)}
+/* The player's own fix at an exception, and the optional trial of section heights: the reading as it
+   stands, one control, a status line and two hints. Plain ink: no reward colors. */
+.fixTask{display:grid;gap:6px;margin:8px 0 4px;padding:8px 10px;border:1px dashed #6f8f86;border-radius:4px;background:#fffbea9e}
+.fixLive{margin:0;display:grid;gap:2px;line-height:1.5}
+.fixLive[hidden],.fixTask[hidden]{display:none}
+.fixLabel{font-size:13px;font-weight:700;color:var(--faded)}
+.fixLive .type{font-weight:700;font-size:15px;letter-spacing:.03em;overflow-wrap:normal}
+.fixLive mark{background:#f4c7b4;color:#7b2413;padding-inline:1px}
+.fixDial{gap:8px}
+.fixRange{min-width:0;width:0;flex:1;accent-color:#184744;height:44px;margin:0;cursor:pointer}
+.fixTask .turnOptions{margin-top:0;flex-wrap:wrap}
+.fixTask .turnOptions button{flex:1 1 8.5em;min-width:0;font-size:14px;line-height:1.35}
+.fixStatus{margin:0;font-weight:700;color:var(--teal);font-size:14px;line-height:1.55}
+.fixStatus:empty{display:none}
+.fixHelp{display:grid;gap:4px;justify-items:start}
+.fixRun{white-space:nowrap}
+.fixTask .fixHintButton{min-height:44px;padding:2px 12px 2px 5px;border-radius:40px;background:#293430;color:#ffecba;font-size:14px;border:1px solid #624426}
+@media (hover:hover){.fixTask .fixHintButton:not(:disabled):hover{background:#142b30}}
+.fixTask .fixHintButton:not(:has(img)){padding-inline:12px}
+.fixHelp[hidden]{display:none}
+.fixHintButton img{width:36px;height:36px;margin:-4px -2px}
+.fixHintText{margin:0;padding:6px 9px;background:#244043;color:#ffefcf;border-left:3px solid #f3bb61;font-size:14px;line-height:1.55}
+.fixHintText[hidden]{display:none}
+.heightTry{margin-top:4px}
+.heightTry>.textLink{font-size:14px}
+:is(.fixStatus,.fixHintText,.fixLabel,.clueNote figcaption,.clueNote p):lang(ja){word-break:auto-phrase}
+:is(.fixStatus,.fixHintText,.clueNote figcaption,.clueNote p){text-wrap:pretty}
+@media(max-width:359px){
+  .fixPair>div{grid-template-columns:1fr;gap:0}
+  .fixPair>div+div{margin-top:3px}
+  .fixTask{padding:7px 8px}
+  .fixTask .turnOptions button{font-size:13px}
+}
+@media(forced-colors:active){.fixPair{border-left-color:CanvasText}:is(.fixPair,.fixLive) mark{forced-color-adjust:none;background:Highlight;color:HighlightText}
+  .fixTask{border-color:CanvasText}.fixHintButton,.fixHintText{border-color:CanvasText}}

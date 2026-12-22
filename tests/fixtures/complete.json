@@ -1,0 +1,70 @@
+{
+  "lang": "ja",
+  "stage": 6,
+  "intro": true,
+  "resumeCase": false,
+  "caseView": {
+    "at": "return",
+    "parts": 0
+  },
+  "caseProgress": 8,
+  "done": [
+    {
+      "id": 4,
+      "date": "2026-12-20"
+    },
+    {
+      "id": 1,
+      "date": "2026-12-20"
+    },
+    {
+      "id": 2,
+      "date": "2026-12-20"
+    },
+    {
+      "id": 5,
+      "date": "2026-12-21"
+    },
+    {
+      "id": 6,
+      "date": "2026-12-21"
+    }
+  ],
+  "posts": [
+    0
+  ],
+  "stamps": 13,
+  "filedKeys": 3,
+  "memoRead": [
+    1,
+    2
+  ],
+  "taught": true,
+  "telegramOpened": true,
+  "hits": {
+    "1": 0,
+    "2": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+  },
+  "keyHints": {
+    "1": {
+      "count": 1
+    },
+    "2": {
+      "count": 1,
+      "slip": 1
+    }
+  },
+  "fixHints": {},
+  "caseHints": {},
+  "trials": {},
+  "latest": {},
+  "hiddenRuns": {},
+  "brief": true,
+  "calm": false,
+  "slow": true,
+  "silent": true,
+  "showGuide": true
+}

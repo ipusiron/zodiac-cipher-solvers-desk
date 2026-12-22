@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="350" viewBox="0 0 220 350"
+     class="desk-trace" aria-hidden="true" focusable="false" pointer-events="none">
+  <style>@media (forced-colors:active){.desk-trace{display:none}}</style>
+  <defs>
+    <clipPath id="desk-oil-dawn-band"><path d="M64 273.8Q110 284.4 156 273.8V282.3Q110 296 64 282.3Z"/></clipPath>
+    <linearGradient id="desk-oil-dawn-brass" gradientUnits="userSpaceOnUse" x1="65" y1="0" x2="155" y2="0">
+      <stop offset="0%" stop-color="#e7a348" stop-opacity="0"/>
+      <stop offset="9%" stop-color="#f2a946" stop-opacity=".32"/>
+      <stop offset="14%" stop-color="#ffc35a" stop-opacity=".7"/>
+      <stop offset="23%" stop-color="#fff3a6" stop-opacity=".98"/>
+      <stop offset="30%" stop-color="#ffe184" stop-opacity=".92"/>
+      <stop offset="41%" stop-color="#f0a443" stop-opacity=".62"/>
+      <stop offset="53%" stop-color="#a25618" stop-opacity=".15"/>
+      <stop offset="66%" stop-color="#fac95a" stop-opacity=".73"/>
+      <stop offset="73%" stop-color="#d98632" stop-opacity=".47"/>
+      <stop offset="83%" stop-color="#ffc056" stop-opacity=".1"/>
+      <stop offset="94%" stop-color="#fcbb52" stop-opacity=".63"/>
+      <stop offset="100%" stop-color="#ffd677" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="desk-oil-dawn-halo" gradientUnits="userSpaceOnUse" x1="65" y1="0" x2="155" y2="0">
+      <stop offset="0%" stop-color="#fc9b22" stop-opacity="0"/>
+      <stop offset="14%" stop-color="#ffba32" stop-opacity=".46"/>
+      <stop offset="26%" stop-color="#ffcb4b" stop-opacity=".7"/>
+      <stop offset="45%" stop-color="#fab341" stop-opacity=".22"/>
+      <stop offset="61%" stop-color="#c7791a" stop-opacity=".42"/>
+      <stop offset="80%" stop-color="#eb9120" stop-opacity=".08"/>
+      <stop offset="94%" stop-color="#ffc158" stop-opacity=".48"/>
+      <stop offset="100%" stop-color="#ffa23e" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#desk-oil-dawn-band)">
+    <g transform="translate(0 287.8)" fill="none" stroke-linecap="round">
+      <path d="M65-5.28Q110 5.28 155-5.28" stroke="url(#desk-oil-dawn-halo)" stroke-width="4.2" opacity=".6"/>
+      <path d="M65-5.28Q110 5.28 155-5.28" stroke="url(#desk-oil-dawn-brass)" stroke-width="1.94"/>
+      <path d="M75.8-3.2Q80.1-2.47 83.64-1.98M86.11-1.66Q89.7-1.25 93.5-.89M121.6-.52L127.6-1M146.4-3.52L150.35-4.34" stroke="#fff1a2" stroke-width=".9" opacity=".8"/>
+      <path d="M82.45-1.98L83.84-2.07M85.21-1.68L87.9-1.56" stroke="#fffbd4" stroke-width="1.22"/>
+    </g>
+  </g>
+</svg>

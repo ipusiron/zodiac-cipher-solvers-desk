@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="12" height="22" viewBox="0 0 12 22"
+     class="desk-trace" aria-hidden="true" focusable="false" pointer-events="none">
+  <style>@media (forced-colors:active){.desk-trace{display:none}}</style>
+  <defs>
+    <linearGradient id="desk-ribbon-3-silk">
+      <stop offset="0%" stop-color="#703f12"/>
+      <stop offset="12%" stop-color="#bc792a"/>
+      <stop offset="31%" stop-color="#f8d687"/>
+      <stop offset="56%" stop-color="#bc792a"/>
+      <stop offset="80%" stop-color="#bc792a"/>
+      <stop offset="100%" stop-color="#703f12"/>
+    </linearGradient>
+    <linearGradient id="desk-ribbon-3-roll" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff6c4" stop-opacity=".17"/>
+      <stop offset="15%" stop-color="#ffe4a8" stop-opacity=".42"/>
+      <stop offset="27%" stop-color="#270e06" stop-opacity=".22"/>
+      <stop offset="38%" stop-color="#331003" stop-opacity=".37"/>
+      <stop offset="54%" stop-color="#60260e" stop-opacity="0"/>
+      <stop offset="95%" stop-color="#070708" stop-opacity=".26"/>
+    </linearGradient>
+  </defs>
+  <path d="M1.7 8H11.3L11.65 21.5 7.1 18.3 2.7 20.7Z" fill="#37150b" opacity=".48"/>
+  <path d="M1.1 8.1L1.24 3.6Q1.9 .2 4.8 .58L9 .87 10.4 8Z" fill="#311d14"/>
+  <path d="M1.3 1.78Q6.15 .44 10.3 1.42L10.370000000000001 19.75 5.75 16.5 1.5 19.83Z" fill="url(#desk-ribbon-3-silk)" stroke="#703f12" stroke-width=".66"/>
+  <path d="M1.6 1.95Q5.7 .83 9.98 1.44L10 19.2 5.78 16.32 1.73 19.16Z" fill="url(#desk-ribbon-3-roll)"/>
+  <path d="M2.55 2.25L2.78 17.71M9 2.24L9.09 17.58" fill="none" stroke="#ffe0a0" opacity=".8" stroke-width=".58"/>
+  <path d="M2.5 2.55L9 2M3.7 9.2L7.1 9.07M3.5 10.9L7.4 10.82M3.7 12.55L7 12.43M3.9 14.1H7" fill="none" stroke="#ffe9c1" opacity=".26" stroke-width=".53"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="21" viewBox="0 0 30 21"
+     class="desk-trace" aria-hidden="true" focusable="false" pointer-events="none">
+  <style>@media (forced-colors:active){.desk-trace{display:none}}</style>
+  <defs>
+    <linearGradient id="desk-small-fold-crease" x1=".16" y1=".15" x2=".92" y2=".93">
+      <stop offset="0%" stop-color="#f2c884"/>
+      <stop offset="45%" stop-color="#fff5d2"/>
+      <stop offset="86%" stop-color="#d6a663"/>
+      <stop offset="100%" stop-color="#996630"/>
+    </linearGradient>
+  </defs>
+  <path d="M22.8 .53L29.64 .51 29.7 8.56Z" fill="#7e4523" opacity=".35"/>
+  <path d="M22.68 1.25L28.88 1.18 29.14 7.91Z" fill="url(#desk-small-fold-crease)"/>
+  <path d="M22.72 1.1L29 7.96" stroke="#80512d" stroke-width="1.05" stroke-linecap="round" fill="none"/>
+  <path d="M22.48 2.28L28.58 9.02" stroke="#fff6d0" stroke-width=".87" fill="none"/>
+</svg>

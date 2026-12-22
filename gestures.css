@@ -1,0 +1,174 @@
+:root{--desk-gestures-ready:1}
+/* Only the artwork lives inside this non-interactive, square slot. */
+.df-actor {
+  display: block;
+  flex: none;
+  aspect-ratio: 1;
+  pointer-events: none;
+  user-select: none;
+  --df-lean: -6deg;
+  --df-reach: -9deg;
+}
+.df-actor[data-side="right"] { --df-lean: 6deg; --df-reach: 9deg; }
+.df-actor[data-df-off] { visibility: hidden !important; }
+.df-actor > :is(svg, img) { display: block; width: 100%; height: auto; overflow: visible; }
+.df-actor :is(.fam-think, .fam-surprise, .fam-joy) { display: none; }
+.df-actor[data-pose="think"] .fam-think,
+.df-actor[data-pose="surprise"] .fam-surprise,
+.df-actor[data-pose="joy"] .fam-joy { display: inline; }
+
+/* The face is independent of the hands and the one-shot motion.
+   The neutral SVG has just one eye. Keep its original centre. */
+.df-actor #eye { transform-box: fill-box; transform-origin: center; }
+.df-actor[data-face="greet"] #eye { transform: rotate(-7deg) scale(1.26,.57); }
+.df-actor[data-face="letter"] #eye { transform: scale(1.36,1.47); }
+
+/* The thinking pose supplies the resting hand. Only a deliberate question
+   gets the sloping brow and the complete question mark (including its dot). */
+.df-actor[data-pose="think"]:not([data-face="think"]) .fam-think > :is(path, g:not(.fam-hand)) {
+  display: none;
+}
+.df-actor[data-face="read"] .fam-think > circle { transform: translateY(-5px); }
+
+/* Borrow only the existing curved eye from joy. The real idle stretch
+   overrides the reading face until the controller removes data-gesture. */
+.df-actor[data-pose="think"]:is([data-face="stamp"], [data-face="stretch"], [data-gesture="stamp"], [data-gesture="stretch"]) .fam-think > circle {
+  display: none;
+}
+:is(.df-actor,#story .df-actor)[data-pose="think"]:is([data-face="stamp"], [data-face="stretch"], [data-gesture="stamp"], [data-gesture="stretch"]) .fam-joy {
+  display: inline;
+}
+.df-actor[data-pose="think"] .fam-joy > g { display: none; }
+.df-actor[data-pose="think"] .fam-joy > path {
+  transform-box: fill-box;
+  transform-origin: center;
+  stroke-width: 13;
+  transform: scale(1,.6);
+}
+.df-actor[data-pose="think"]:is([data-face="stretch"], [data-gesture="stretch"]) .fam-joy > path {
+  transform: translateY(5px) scale(1.08,-.44);
+  stroke-width: 15;
+}
+
+/* A pose is inert, including in #story with the old familiar.css loaded. */
+#story .df-actor :is(.fam-body,.fam-hand,.fam-stars) { animation: none; }
+.df-actor [data-df-body] { transform-box: view-box; transform-origin: 48% 65%; }
+.df-actor :is(.fam-hand, use[href="#hand"]) { transform-box: view-box; }
+.df-actor .fam-hand { transform-origin: 47% 50%; }
+.df-actor .fam-think .fam-hand { transform-origin: 44% 50%; }
+.df-actor use[href="#hand"] { transform-origin: 38.44% 34.38%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* pathLength=100 normalizes only the solid outer and inner lines. */
+  .df-actor[data-gesture="greet"] [data-df-rim="outer"] {
+    animation: df-return .35s ease-out both;
+  }
+  .df-actor[data-gesture="greet"] [data-df-rim="inner"] {
+    animation: df-return .33s .10s ease-out both;
+  }
+  .df-actor[data-gesture="greet"] [data-df-ring] > :not([data-df-rim]) {
+    animation: df-lines .34s .14s ease-out both;
+  }
+  :is(.df-actor,#story .df-actor)[data-gesture="greet"] [data-df-body] {
+    animation: df-bow .85s ease-in-out;
+  }
+  :is(.df-actor,#story .df-actor)[data-gesture="letter"] [data-df-body] {
+    animation: df-lean .6s ease-in-out;
+  }
+  :is(.df-actor,#story .df-actor)[data-gesture="letter"] :is(.fam-hand,use[href="#hand"]) {
+    animation: df-listen .6s ease-in-out;
+  }
+  :is(.df-actor,#story .df-actor)[data-gesture="read"] [data-df-body] {
+    animation: df-float 1.6s ease-in-out;
+  }
+  :is(.df-actor,#story .df-actor)[data-gesture="practice"] :is(.fam-hand,use[href="#hand"]) {
+    animation: df-wave .40s ease-in-out;
+  }
+  .df-actor[data-gesture="practice"] [data-df-rim="outer"] {
+    animation: df-orbit .65s linear;
+  }
+  :is(.df-actor,#story .df-actor)[data-gesture="stamp"] [data-df-body] {
+    animation: df-nod .5s ease-in-out;
+  }
+  :is(.df-actor,#story .df-actor)[data-gesture="stretch"] [data-df-body] {
+    animation: df-drowse 1.4s ease-in-out;
+  }
+  :is(.df-actor,#story .df-actor)[data-gesture="stretch"] :is(.fam-hand,use[href="#hand"]) {
+    animation: df-extend 1.4s ease-in-out;
+  }
+  /* A small image inside the hint button never leaves its slot. */
+  .df-actor[data-size="hint"][data-gesture] > img {
+    animation: df-hint var(--df-time) ease-in-out;
+  }
+}
+@keyframes df-return {
+  from { stroke-dasharray: 100 100; stroke-dashoffset: 100; }
+  to   { stroke-dasharray: 100 100; stroke-dashoffset: 0; }
+}
+@keyframes df-lines { from { opacity: 0; } }
+@keyframes df-bow {
+  0%, 100% { transform: none; }
+  34% { transform: translateY(var(--df-rise)); }
+  65% { transform: translateY(1.5%) rotate(-10deg); }
+}
+@keyframes df-lean { 45%, 55% { transform: rotate(var(--df-lean)); } }
+@keyframes df-listen { 29%, 52% { transform: rotate(var(--df-reach)); } }
+@keyframes df-float { 50% { transform: translateY(var(--df-rise)); } }
+@keyframes df-wave {
+  34% { transform: rotate(13deg); }
+  72% { transform: rotate(-4deg); }
+}
+@keyframes df-orbit {
+  0%, 100% {
+    stroke: #fff9c5;
+    stroke-width: 6;
+    stroke-dasharray: 11 89;
+    filter: drop-shadow(0 0 3px #ffd44b);
+  }
+  0% { stroke-dashoffset: 0; opacity: 1; }
+  74% { opacity: .94; }
+  100% { stroke-dashoffset: -100; opacity: .18; }
+}
+@keyframes df-nod {
+  25% { transform: rotate(var(--df-lean)); }
+  56% { transform: translateY(3%) rotate(-8deg); }
+}
+@keyframes df-drowse {
+  30% { transform: translateY(2%) rotate(-8deg); }
+  62% { transform: translateY(-1%) rotate(-3deg); }
+}
+@keyframes df-extend {
+  30% { transform: rotate(-10deg); }
+  63%, 73% { transform: rotate(12deg) scaleX(1.13); }
+}
+@keyframes df-hint { 50% { transform: rotate(-3deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .df-actor, .df-actor * { animation: none !important; }
+}
+@media (forced-colors: active) {
+  .df-actor { visibility: hidden; }
+}
+
+/* Replace only the picture in the existing speech slot. */
+#boxBody .welcomeMap:has(.df-greeting)::before,
+.memoGuide.withGuide:has(> .df-actor)::after,
+#advice.withGuide:has(> .df-actor)::after { content:none }
+#boxBody .df-greeting {width:46px}
+#boxBody .df-greeting .fine {display:none}
+#boxBody .df-greeting .edge {stroke-width:16}
+#boxBody .df-greeting .line {stroke-width:7.5}
+#boxBody .df-greeting #sigil,
+#boxBody .df-greeting #sigil > :is(circle,path) {stroke-width:4}
+#boxBody .df-greeting #eye {r:11px}
+@media(max-width:399px),(max-height:500px){#boxBody .df-greeting {width:36px}}
+@media(max-height:380px) and (orientation:landscape){#boxBody .df-greeting {width:31px}}
+#story .memoGuide.withGuide:has(> .df-actor) > svg.familiar {display:none}
+#story .memoGuide.withGuide .df-actor > svg.familiar {display:block}
+#story .df-actor[data-pose] :is(.fam-think,.fam-joy,.fam-surprise){display:none}
+#story .df-actor[data-pose=think] .fam-think,
+#story .df-actor[data-pose=joy] .fam-joy,
+#story .df-actor[data-pose=surprise] .fam-surprise {display:inline}
+.df-speech {width:100%;min-width:0}
+.df-result {display:inline-block;width:1.45em;vertical-align:middle;margin-inline-start:.3em}
+#story[data-mood] .df-actor:not([data-gesture]) :is(.fam-body,.fam-hand,.fam-stars){animation:none}

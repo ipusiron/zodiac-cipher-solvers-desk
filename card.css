@@ -1,0 +1,128 @@
+:root{--desk-card-ready:1}
+.dk-card, .dk-card * { box-sizing: border-box; }
+.dk-card {
+  --dk-ink: #1c3936;
+  --dk-teal: #104e48;
+  width: 100%;
+  margin: 18px auto;
+  max-width: 580px;
+  min-width: 0;
+  color: var(--dk-ink);
+  text-align: start;
+  font: 16px/1.65 "Segoe UI", "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+  overflow-wrap: anywhere;
+}
+.dk-card [hidden] { display: none !important; }
+.dk-card .dk-body {
+  min-width: 0;
+  background: #fffae9;
+  padding: clamp(10px, 3vw, 22px);
+  border: 1px solid #9b7948;
+  border-radius: 0 0 5px 5px;
+}
+.dk-card button {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 12px;
+  line-height: 1.55;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 5px;
+  border: 1px solid #82653c;
+  cursor: pointer;
+  color: var(--dk-teal);
+  background: #fbefd2;
+  text-align: start;
+  box-shadow: none;
+  white-space: normal;
+}
+.dk-card button[aria-expanded]::before { content: "▸"; margin-inline-end: .55em; }
+.dk-card button[aria-expanded=true]::before { content: "▾"; }
+.dk-card .dk-toggle[aria-expanded=true] { border-radius: 5px 5px 0 0; border-bottom: none; }
+.dk-card .dk-read { margin-block: 12px 10px; }
+.dk-card .dk-save { text-align: center; background: var(--dk-teal); color: #fffbea; border-color: var(--dk-teal); margin-top: 14px; }
+@media (hover:hover) {
+  .dk-card button:hover:not(:disabled,[aria-disabled=true]) { text-decoration: underline; text-underline-offset: 4px; }
+  .dk-card .dk-save:hover { background-color: var(--dk-ink); filter: none; }
+}
+.dk-card .dk-save[aria-disabled=true] { cursor: default; color: #514d41; background: #e1dccd; }
+.dk-card p { font: inherit; text-align: start; color: inherit; margin: 6px 0 10px; }
+.dk-card .dk-detail, .dk-card .dk-note { font-size: .875rem; line-height: 1.45; }
+.dk-card p:empty { margin: 0; }
+.dk-card .dk-error, .dk-card .dk-missing { color: #8a301d; font-weight: 600; }
+.dk-card .dk-status { margin-top: 12px; font-weight: 600; }
+.dk-card .dk-text {
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+  border-inline-start: 3px solid #875e27;
+  margin-bottom: 12px;
+  padding-inline: 10px;
+}
+.dk-card .dk-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  width: min(100%, 424px);
+  min-width: 0;
+  aspect-ratio: 4 / 5;
+  background: #f0e0be;
+  margin: 12px auto 0;
+  box-shadow: 0 3px 14px #59340638;
+  contain: layout;
+}
+/* Leave room for the signature, its note and the text view button around the 4:5 image. */
+@media (min-height: 560px) {
+  .dk-card .dk-frame { max-width: max(200px, 80svh - 22rem); }
+}
+@media (min-height: 720px) and (min-width: 600px) {
+  .dk-card .dk-frame { max-width: max(300px, 80svh - 20rem); }
+}
+.dk-card .dk-frame > :is(canvas,img) { display: block; min-width: 0; width: 100%; height: auto; aspect-ratio: 4 / 5; }
+.dk-card .dk-png { -webkit-touch-callout: default; user-select: auto; }
+.dk-card .dk-placeholder { padding: 18px; }
+.dk-card .dk-label { display: block; margin: 0 0 6px; font-weight: 700; }
+.dk-card .dk-sign {
+  width: 100%;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1.5;
+  field-sizing: content;
+  max-height: 10em;
+  overflow-wrap: anywhere;
+  resize: vertical;
+  padding: 9px;
+  min-height: 50px;
+  display: block;
+  border: 1px solid #806340;
+  color: #162f32;
+  background: #fffef9;
+  border-radius: 4px;
+}
+@media (max-width: 500px) {
+  .dk-card .dk-sign { font-size: 16px; }
+}
+@supports not (field-sizing: content) {
+  .dk-card .dk-sign { min-height: calc(3em + 20px); }
+}
+.dk-card .dk-sign[aria-invalid=true] { border: 2px solid #922f16; }
+.dk-card :is(.dk-dates-line,.dk-time-line) {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 46px;
+  cursor: pointer;
+}
+.dk-card input[type=checkbox] {
+  flex: 0 0 22px;
+  height: 22px;
+  width: 22px;
+  margin: 0 3px;
+  accent-color: var(--dk-teal);
+}
+.dk-card :is(input,button,textarea):focus-visible { outline: 3px solid #005ba3; outline-offset: 3px; }
+@media (forced-colors: active) {
+  .dk-card :is(input,button,textarea):focus-visible { outline-color: Highlight; }
+  .dk-card .dk-frame { border: 1px solid CanvasText; }
+}

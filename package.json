@@ -1,0 +1,10 @@
+{
+  "name": "zodiac-cipher-solvers-desk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Explore four historical ciphers in a story-driven browser game",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/page.test.cjs tests/readme.test.cjs"
+  }
+}
